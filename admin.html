@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>管理后台 · True North Finds</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,8 +127,8 @@ body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:var(--bg);co
     <div class="logo-icon">🍁</div>
     <h1>True North Finds</h1>
     <p>管理后台登录</p>
-    <input type="email" id="loginEmail" placeholder="管理员邮箱" onkeydown="if(event.key==='Enter')document.getElementById('loginPassword').focus()">
-    <input type="password" id="loginPassword" placeholder="密码" onkeydown="if(event.key==='Enter')doLogin()">
+    <input type="email" id="loginEmail" placeholder="管理员邮箱" aria-label="管理员邮箱" onkeydown="if(event.key==='Enter')document.getElementById('loginPassword').focus()">
+    <input type="password" id="loginPassword" placeholder="密码" aria-label="密码" onkeydown="if(event.key==='Enter')doLogin()">
     <button onclick="doLogin()" id="loginBtn">进入后台</button>
     <div class="login-error" id="loginError">登录失败，请重试</div>
   </div>
@@ -173,7 +174,7 @@ body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:var(--bg);co
       </div>
       <div id="brokenImagesPanel" style="display:none;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 16px;margin-bottom:16px"></div>
       <div class="data-table-wrap">
-        <table class="data-table"><thead><tr><th>图片</th><th>商品名称</th><th>分类</th><th>价格</th><th>图片数</th><th style="text-align:right">操作</th></tr></thead><tbody id="productsTableBody"></tbody></table>
+        <table class="data-table"><thead><tr><th>图片</th><th>商品名称</th><th>分类</th><th>售价</th><th>成本价</th><th>图片数</th><th style="text-align:right">操作</th></tr></thead><tbody id="productsTableBody"></tbody></table>
       </div>
     </div>
 
@@ -253,7 +254,8 @@ body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:var(--bg);co
     <div class="modal-body">
       <input type="hidden" id="editProductId">
       <div class="form-group"><label>商品名称 <span class="req">*</span></label><input type="text" id="productName" placeholder="例如：Maple Brownie 枫糖布朗尼"></div>
-      <div class="form-group"><label>价格（加元 CAD） <span class="req">*</span></label><input type="number" id="productPrice" placeholder="例如：128"></div>
+      <div class="form-group"><label>售价（加元 CAD，客户看到的价格） <span class="req">*</span></label><input type="number" id="productPrice" placeholder="例如：128"></div>
+      <div class="form-group"><label>成本价（加元 CAD，仅管理员可见）</label><input type="number" id="productCost" placeholder="例如：64" oninput="syncSellingPrice()"><small>售价 = 成本价 × 2（含中国运费 + 利润 + 杂费）。填了成本价后，售价为空时会自动按 ×2 填入。</small></div>
       <div class="form-group"><label>分类 <span class="req">*</span></label><select id="productCategory"></select></div>
       <div class="form-group"><label>商品描述</label><textarea id="productDesc" placeholder="描述商品特点、规格、注意事项等"></textarea></div>
       <div class="form-group">
@@ -347,19 +349,22 @@ async function sendResetPasswordEmail(){
 
 // ===================== DATA (Supabase) =====================
 const DEFAULT_CATEGORIES=[{id:'all',name:'全部'},{id:'food',name:'食品'},{id:'fashion',name:'服饰'},{id:'beauty',name:'美妆'},{id:'other',name:'其他'}];
-let productsCache=[],categoriesCache=[],tiersCache={},ordersCache=[],levelsCache=[];
+let productsCache=[],categoriesCache=[],tiersCache={},ordersCache=[],levelsCache=[],costsCache={};
 
 function getProducts(){return productsCache}
 function getCategories(){return categoriesCache.length?categoriesCache:DEFAULT_CATEGORIES}
 
 async function loadAllData(){
-  const [{data:products},{data:categories},{data:tiers},{data:levels}]=await Promise.all([
+  const [{data:products},{data:categories},{data:tiers},{data:levels},{data:costs}]=await Promise.all([
     sb.from('products').select('*').order('created_at'),
     sb.from('categories').select('*').order('sort_order'),
     sb.from('product_price_tiers').select('*'),
-    sb.from('membership_levels').select('*').order('sort_order')
+    sb.from('membership_levels').select('*').order('sort_order'),
+    sb.from('product_costs').select('*')
   ]);
-  productsCache=(products||[]).map(p=>({id:p.id,name:p.name,price:Number(p.price),category:p.category,desc:p.description||'',images:p.images||[]}));
+  const costById={};(costs||[]).forEach(c=>{costById[c.product_id]=Number(c.cost_price)});
+  costsCache=costById;
+  productsCache=(products||[]).map(p=>({id:p.id,name:p.name,price:Number(p.price),cost:costById[p.id]!=null?costById[p.id]:null,category:p.category,desc:p.description||'',images:p.images||[]}));
   categoriesCache=categories||[];
   tiersCache={};
   (tiers||[]).forEach(t=>{if(!tiersCache[t.product_id])tiersCache[t.product_id]=[];tiersCache[t.product_id].push({id:t.id,min_qty:t.min_qty,total_price:Number(t.total_price)})});
@@ -394,13 +399,13 @@ function updateSyncBadge(type,msg){
 // ===================== PRODUCTS =====================
 function renderProductsTable(){
   const products=getProducts(),cats=getCategories(),tbody=document.getElementById('productsTableBody');
-  if(products.length===0){tbody.innerHTML=`<tr><td colspan="6"><div class="empty-state"><div class="empty-state-icon">📦</div><p>暂无商品，点击右上角「添加商品」开始</p></div></td></tr>`;updateStats();return}
+  if(products.length===0){tbody.innerHTML=`<tr><td colspan="7"><div class="empty-state"><div class="empty-state-icon">📦</div><p>暂无商品，点击右上角「添加商品」开始</p></div></td></tr>`;updateStats();return}
   tbody.innerHTML=products.map(p=>{
     const cat=cats.find(c=>c.id===p.category);
     const img=p.images&&p.images[0]?p.images[0]:'';
     const imgCount=p.images?p.images.length:0;
     const tierBadge=tiersCache[p.id]&&tiersCache[p.id].length?` <span style="font-size:.72rem;color:#2d8a4e">📊阶梯价</span>`:'';
-    return`<tr><td><img src="${resolveImg(img)}" class="td-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'td-img\' style=display:flex;align-items:center;justify-content:center;font-size:1.2rem>📦</div>'"></td><td class="td-name">${p.name}${tierBadge}</td><td>${cat?cat.name:p.category}</td><td class="td-price">$${p.price}</td><td>${imgCount} 张</td><td style="text-align:right"><div class="td-actions"><button class="btn-secondary btn-small" onclick="editProduct('${p.id}')">编辑</button><button class="btn-danger btn-small" onclick="deleteProduct('${p.id}')">删除</button></div></td></tr>`
+    return`<tr><td><img src="${resolveImg(img)}" class="td-img" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'td-img\' style=display:flex;align-items:center;justify-content:center;font-size:1.2rem>📦</div>'"></td><td class="td-name">${p.name}${tierBadge}</td><td>${cat?cat.name:p.category}</td><td class="td-price">$${p.price.toFixed(2)}</td><td style="color:#888">${p.cost!=null?'$'+p.cost.toFixed(2):'-'}</td><td>${imgCount} 张</td><td style="text-align:right"><div class="td-actions"><button class="btn-secondary btn-small" onclick="editProduct('${p.id}')">编辑</button><button class="btn-danger btn-small" onclick="deleteProduct('${p.id}')">删除</button></div></td></tr>`
   }).join('');
   updateStats()
 }
@@ -424,10 +429,10 @@ function openProductModal(productId){
   document.getElementById('productCategory').innerHTML=cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
   if(productId){
     const products=getProducts(),p=products.find(x=>x.id===productId);
-    if(p){document.getElementById('productName').value=p.name;document.getElementById('productPrice').value=p.price;document.getElementById('productCategory').value=p.category;document.getElementById('productDesc').value=p.desc||'';imageUrls=p.images?[...p.images]:['']}
+    if(p){document.getElementById('productName').value=p.name;document.getElementById('productPrice').value=p.price;document.getElementById('productCost').value=p.cost!=null?p.cost:'';document.getElementById('productCategory').value=p.category;document.getElementById('productDesc').value=p.desc||'';imageUrls=p.images?[...p.images]:['']}
     productTiers=(tiersCache[productId]||[]).map(t=>({min_qty:t.min_qty,total_price:t.total_price}));
   }else{
-    document.getElementById('productName').value='';document.getElementById('productPrice').value='';document.getElementById('productDesc').value='';imageUrls=[''];
+    document.getElementById('productName').value='';document.getElementById('productPrice').value='';document.getElementById('productCost').value='';document.getElementById('productDesc').value='';imageUrls=[''];
     productTiers=[];
   }
   renderImageUrlRows();renderTierRows();document.getElementById('productModal').classList.add('active')
@@ -506,8 +511,15 @@ function renderTierRows(){
 function addTierRow(){productTiers.push({min_qty:2,total_price:0});renderTierRows()}
 function removeTierRow(i){productTiers.splice(i,1);renderTierRows()}
 
+function syncSellingPrice(){
+  const cost=parseFloat(document.getElementById('productCost').value);
+  const priceEl=document.getElementById('productPrice');
+  if(!isNaN(cost)&&cost>0&&(!priceEl.value||parseFloat(priceEl.value)<=0)){
+    priceEl.value=(Math.round(cost*2*100)/100).toFixed(2);
+  }
+}
 async function saveProduct(){
-  const name=document.getElementById('productName').value.trim(),price=parseFloat(document.getElementById('productPrice').value),category=document.getElementById('productCategory').value,desc=document.getElementById('productDesc').value.trim(),validImages=imageUrls.filter(u=>u.trim());
+  const name=document.getElementById('productName').value.trim(),price=parseFloat(document.getElementById('productPrice').value),costVal=parseFloat(document.getElementById('productCost').value),category=document.getElementById('productCategory').value,desc=document.getElementById('productDesc').value.trim(),validImages=imageUrls.filter(u=>u.trim());
   if(!name){showToast('请输入商品名称','error');return}
   if(!price||price<=0){showToast('请输入有效价格','error');return}
   if(!category){showToast('请选择分类','error');return}
@@ -516,6 +528,12 @@ async function saveProduct(){
   try{
     const{error}=await sb.from('products').upsert({id,name,price,category,description:desc,images:validImages});
     if(error)throw error;
+    if(!isNaN(costVal)&&costVal>0){
+      const{error:costErr}=await sb.from('product_costs').upsert({product_id:id,cost_price:costVal});
+      if(costErr)throw costErr;
+    }else{
+      await sb.from('product_costs').delete().eq('product_id',id);
+    }
     const validTiers=productTiers.filter(t=>t.min_qty>0&&t.total_price>0);
     await sb.from('product_price_tiers').delete().eq('product_id',id);
     if(validTiers.length>0){
@@ -746,7 +764,7 @@ async function deleteLevel(id){
 
 // ===================== BACKUP =====================
 function exportBackup(){
-  const data={products:getProducts(),categories:getCategories(),exportedAt:new Date().toISOString()};
+  const data={products:getProducts().map(p=>({id:p.id,name:p.name,price:p.price,cost_price:p.cost!=null?p.cost:null,category:p.category,desc:p.desc,description:p.desc,images:p.images})),categories:getCategories(),exportedAt:new Date().toISOString()};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download=`truenorthfinds_backup_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
@@ -762,8 +780,18 @@ async function importBackup(){
       if(cErr)throw cErr;
     }
     if(data.products&&data.products.length){
-      const{error:pErr}=await sb.from('products').upsert(data.products.map(p=>({id:p.id,name:p.name,price:p.price,category:p.category,description:p.desc||p.description||'',images:p.images||[]})));
+      // JSON 里的 price 若无 cost_price 字段则视为成本价，售价 = 成本 × 2；
+      // 导出的备份自带 cost_price，直接用它，售价以备份为准，不重复翻倍。
+      const rows=data.products.map(p=>{
+        const hasCost=p.cost_price!=null&&p.cost_price!==''&&!isNaN(Number(p.cost_price));
+        const cost=hasCost?Number(p.cost_price):Number(p.price);
+        const selling=hasCost?Number(p.price):Math.round(cost*2*100)/100;
+        return{id:p.id,name:p.name,price:selling,category:p.category,description:p.desc||p.description||'',images:p.images||[],_cost:cost};
+      });
+      const{error:pErr}=await sb.from('products').upsert(rows.map(r=>({id:r.id,name:r.name,price:r.price,category:r.category,description:r.description,images:r.images})));
       if(pErr)throw pErr;
+      const{error:cErr}=await sb.from('product_costs').upsert(rows.map(r=>({product_id:r.id,cost_price:r._cost})));
+      if(cErr)throw cErr;
     }
     document.getElementById('importTextarea').value='';showToast('数据导入成功！','success');
     await loadAllData();renderProductsTable();renderCategoriesTable();
@@ -780,6 +808,7 @@ async function clearAllData(){
   if(!confirm('再次确认：所有数据将被删除，确定吗？'))return;
   try{
     await sb.from('product_price_tiers').delete().neq('product_id','');
+    await sb.from('product_costs').delete().neq('product_id','');
     await sb.from('products').delete().neq('id','');
     await sb.from('categories').delete().neq('id','all');
     await loadAllData();

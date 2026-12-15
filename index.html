@@ -10,18 +10,22 @@
 <meta property="og:title" content="True North Finds · 中国好物直达加拿大">
 <meta property="og:description" content="True North Finds · 中国好物直达加拿大：精选中国节日礼品，加元结算。">
 <meta property="og:url" content="https://truenorthfinds.com/">
+<link rel="canonical" href="https://truenorthfinds.com/">
 <meta property="og:image" content="https://truenorthfinds.com/apple-touch-icon.png">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://truenorthfinds.com/icon-512.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#121014">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"True North Finds","url":"https://truenorthfinds.com/","description":"True North Finds \u00b7 \u4e2d\u56fd\u597d\u7269\u76f4\u8fbe\u52a0\u62ff\u5927\uff1a\u7cbe\u9009\u4e2d\u56fd\u8282\u65e5\u793c\u54c1\uff0c\u52a0\u5143\u7ed3\u7b97\u3002"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--primary:#E2434A;--primary-dark:#B8262F;--accent:#D9A84E;--bg:#121014;--card:#1C191E;--card-2:#242027;--text:#F4EFE8;--text-light:#9C958F;--border:#322D33;--input-bg:#17151A;--success:#3FA86B;--shadow:0 2px 14px rgba(0,0,0,.35);--shadow-hover:0 16px 44px rgba(0,0,0,.5)}
 *{margin:0;padding:0;box-sizing:border-box}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],textarea,select{background:var(--input-bg);color:var(--text);font-family:inherit}
 input[type=text]:focus,input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus,input[type=number]:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)!important}
 input::placeholder,textarea::placeholder{color:var(--text-light)}
@@ -58,6 +62,11 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 #products .browse-bar{max-width:1200px;margin-left:auto;margin-right:auto}
 .section-title{text-align:center;margin-bottom:28px}
 .section-title h2{font-size:1.7rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+.section-title h1{font-size:1.7rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:300;font-size:.85rem}
+.skip-link:focus{left:0}
+.detail-qty{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:.9rem}
+.detail-qty .qty-btn{width:30px;height:30px;font-size:1rem}
 .section-title p{color:var(--text-light);font-size:.95rem}
 #products .section-title{margin-bottom:16px}
 #process{padding:10px 24px 2px}
@@ -105,6 +114,10 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .add-cart-btn{width:24px;height:24px;background:var(--primary);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;font-weight:500;transition:all .25s;font-family:inherit;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .add-cart-btn:hover{background:var(--primary-dark);transform:scale(1.1)}
 .add-cart-btn.added{background:var(--success)}
+.product-title-btn{display:block;width:100%;background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.detail-thumb-btn{background:none;border:none;padding:0;cursor:pointer;flex-shrink:0;line-height:0}
+.results-count{color:var(--text-light);font-size:.8rem;margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.product-card:hover,.add-cart-btn:hover{transform:none}.product-card:hover .product-img-wrap img{transform:none}}
 @media(min-width:1024px){.products-grid{gap:16px}.product-info{padding:10px 12px 12px}.product-info h3{font-size:.85rem}.product-price{font-size:1.05rem}}
 .section.payment-section{background:var(--bg);padding:8px 24px 10px}
 .payment-section .section-title{margin-bottom:6px}
@@ -166,8 +179,8 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .empty-products{text-align:center;padding:60px 20px;color:var(--text-light)}
 .empty-products-icon{font-size:3rem;margin-bottom:12px}
-@media(max-width:900px){.products-grid{grid-template-columns:repeat(3,1fr)}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent 100%);mask-image:linear-gradient(to right,#000 90%,transparent 100%)}.product-filters::-webkit-scrollbar{display:none}.product-filters.at-end{-webkit-mask-image:none;mask-image:none}.filter-btn{flex-shrink:0}}
-@media(max-width:600px){.process-grid{grid-template-columns:repeat(2,1fr);gap:12px 10px}#process{padding:10px 16px 2px}.section.payment-section{padding:8px 16px 10px}.hero{padding:55px 20px 45px}.section{padding:32px 16px}.products-grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-info{padding:8px 9px 9px}.product-info h3{font-size:.78rem}.product-price{font-size:.95rem}.browse-bar{flex-direction:column;align-items:stretch;padding:8px}.search-wrap{flex:none}.sort-wrap{flex:none}.sort-select{width:100%}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent 100%);mask-image:linear-gradient(to right,#000 90%,transparent 100%)}.filter-btn{flex-shrink:0}.detail-gallery{height:260px}.header-inner{padding:12px 12px;gap:6px}.logo{font-size:.9rem}.cart-btn span:not(.cart-count){display:none}.cart-btn{padding:8px 10px}.header-actions{gap:6px;flex-shrink:0}.cloud-status{top:60px;right:10px;font-size:.7rem}}
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(3,1fr)}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent 100%);mask-image:linear-gradient(to right,#000 85%,transparent 100%)}.product-filters::-webkit-scrollbar{display:none}.product-filters.at-end{-webkit-mask-image:none;mask-image:none}.filter-btn{flex-shrink:0}}
+@media(max-width:600px){.process-grid{grid-template-columns:repeat(2,1fr);gap:12px 10px}#process{padding:10px 16px 2px}.section.payment-section{padding:8px 16px 10px}.hero{padding:55px 20px 45px}.section{padding:32px 16px}.products-grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-info{padding:8px 9px 9px}.product-info h3{font-size:.78rem}.product-price{font-size:.95rem}.browse-bar{flex-direction:column;align-items:stretch;padding:8px}.search-wrap{flex:none}.sort-wrap{flex:none}.sort-select{width:100%}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent 100%);mask-image:linear-gradient(to right,#000 85%,transparent 100%)}.filter-btn{flex-shrink:0}.detail-gallery{height:260px}.header-inner{padding:12px 12px;gap:6px}.logo{font-size:.9rem}.cart-btn span:not(.cart-count){display:none}.cart-btn{padding:8px 10px}.header-actions{gap:6px;flex-shrink:0}.cloud-status{top:60px;right:10px;font-size:.7rem}}
 .lang-switcher{display:flex;gap:2px;background:var(--card-2);border:1px solid var(--border);border-radius:20px;padding:3px;flex-shrink:0}
 .lang-btn{border:none;background:transparent;color:var(--text-light);padding:4px 10px;border-radius:14px;cursor:pointer;font-size:.78rem;font-family:inherit;transition:all .2s}
 .lang-btn:hover{color:var(--text)}
@@ -178,6 +191,7 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
 <base target="_blank">
 </head>
 <body>
+<a href="#main" target="_self" class="skip-link" data-i18n="skip_to_products">跳到商品</a>
 
 <div class="cloud-status offline" id="cloudStatus" style="display:none"><span id="cloudStatusDot">🟡</span><span id="cloudStatusText">本地模式</span></div>
 
@@ -185,21 +199,25 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
   <div class="header-inner">
     <div class="logo"><span class="logo-icon">🍁</span><span>True North Finds</span></div>
     <p class="header-tagline" data-i18n="tagline">从中国精选节日好物，直送加拿大 · 质检·打包·发货，全程透明可追踪</p>
+    <nav id="mainNav" aria-label="主导航">
     <div class="header-actions">
       <div class="lang-switcher" id="langSwitcher"><button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button><button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button></div>
       <button class="cart-btn" id="accountBtn" onclick="openAccount()">👤 <span id="accountBtnText">登录</span></button>
       <button class="cart-btn" onclick="toggleCart()">🛒 <span data-i18n="cart">购物袋</span><span class="cart-count" id="cartCount" style="display:none">0</span></button>
     </div>
+    </nav>
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="section" id="products" style="padding-top:36px">
-  <div class="section-title"><h2 data-i18n="products_title">精选商品</h2><p data-i18n="products_sub">中国精选节日好物</p></div>
+  <div class="section-title"><h1 data-i18n="products_title">精选商品</h1><p data-i18n="products_sub">中国精选节日好物</p></div>
   <div class="browse-bar">
     <div class="search-wrap"><input type="text" id="searchInput" placeholder="搜索商品..." data-i18n-ph="search_ph" oninput="searchProducts(this.value)"></div>
-    <div class="sort-wrap"><select id="sortSelect" class="sort-select" onchange="setSort(this.value)"><option value="default" data-i18n="sort_default">默认排序</option><option value="price-asc" data-i18n="sort_price_asc">价格从低到高</option><option value="price-desc" data-i18n="sort_price_desc">价格从高到低</option></select></div>
+    <div class="sort-wrap"><select id="sortSelect" class="sort-select" aria-label="排序方式" onchange="setSort(this.value)"><option value="default" data-i18n="sort_default">默认排序</option><option value="price-asc" data-i18n="sort_price_asc">价格从低到高</option><option value="price-desc" data-i18n="sort_price_desc">价格从高到低</option></select></div>
     <div class="product-filters" id="filters"></div>
   </div>
+  <p class="results-count" id="resultsCount" role="status" aria-live="polite"></p>
   <div class="products-grid" id="productsGrid"></div>
 </section>
 
@@ -227,22 +245,23 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
   <h2 data-i18n="contact_title">联系我们</h2>
   <p data-i18n="contact_sub">有任何问题或想找特定商品？随时联系我</p>
 </section>
+</main>
 
 <footer>
   <p data-i18n="footer1">🍁 True North Finds · 中国好物 · 直达加拿大</p>
   <p data-i18n="footer2" style="margin-top:4px">本网站为静态展示页面，实际交易请通过微信/邮件联系确认</p>
 </footer>
 
-<div class="modal-overlay" id="detailModal" onclick="if(event.target===this)closeDetail()">
+<div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" onclick="if(event.target===this)closeDetail()">
   <div class="detail-modal">
-    <div class="detail-modal-header"><h3 data-i18n="detail_title">商品详情</h3><button class="modal-close" onclick="closeDetail()">&times;</button></div>
+    <div class="detail-modal-header"><h3 id="detailModalTitle" data-i18n="detail_title">商品详情</h3><button class="modal-close" onclick="closeDetail()">&times;</button></div>
     <div class="detail-modal-body" id="detailBody"></div>
   </div>
 </div>
 
-<div class="cart-modal-overlay" id="cartModal" onclick="if(event.target===this)toggleCart()">
+<div class="cart-modal-overlay" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle" onclick="if(event.target===this)toggleCart()">
   <div class="cart-modal">
-    <div class="cart-modal-header"><h3 data-i18n="cart_title">🛒 购物袋</h3><button class="modal-close" onclick="toggleCart()">&times;</button></div>
+    <div class="cart-modal-header"><h3 id="cartModalTitle" data-i18n="cart_title">🛒 购物袋</h3><button class="modal-close" onclick="toggleCart()">&times;</button></div>
     <div class="cart-modal-body" id="cartBody"><div class="cart-empty"><div class="cart-empty-icon">🛍️</div><p data-i18n="cart_empty">购物袋是空的</p></div></div>
     <div class="cart-modal-footer" id="cartFooter" style="display:none">
       <div class="cart-total"><span data-i18n="total">合计</span><span id="cartTotal">$0</span></div>
@@ -251,10 +270,10 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- 登录/注册 -->
-<div class="cart-modal-overlay" id="authModal" onclick="if(event.target===this)closeModal('authModal')">
+<div class="cart-modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" onclick="if(event.target===this)closeModal('authModal')">
   <div class="cart-modal" style="max-width:380px">
     <div class="cart-modal-header"><h3 id="authModalTitle">登录</h3><button class="modal-close" onclick="closeModal('authModal')">&times;</button></div>
     <div class="cart-modal-body">
@@ -266,13 +285,13 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
       <div id="authEmailBlock" style="display:flex;flex-direction:column;gap:12px">
         <div id="authExtraFields" style="display:none;flex-direction:column;gap:12px">
           <div style="display:flex;gap:10px">
-            <input type="text" id="authLastName" placeholder="姓" data-i18n-ph="auth_lastname_ph" maxlength="30" style="flex:0 0 30%;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
-            <input type="text" id="authFirstName" placeholder="名" data-i18n-ph="auth_firstname_ph" maxlength="30" style="flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+            <input type="text" id="authLastName" autocomplete="family-name" placeholder="姓" data-i18n-ph="auth_lastname_ph" maxlength="30" style="flex:0 0 30%;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+            <input type="text" id="authFirstName" autocomplete="given-name" placeholder="名" data-i18n-ph="auth_firstname_ph" maxlength="30" style="flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
           </div>
-          <input type="tel" id="authPhone" placeholder="手机号" data-i18n-ph="auth_phone_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+          <input type="tel" id="authPhone" autocomplete="tel" placeholder="手机号" data-i18n-ph="auth_phone_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
         </div>
-        <input type="email" id="authEmail" placeholder="邮箱" data-i18n-ph="auth_email_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
-        <input type="password" id="authPassword" placeholder="密码（至少6位）" data-i18n-ph="auth_pw_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+        <input type="email" id="authEmail" autocomplete="email" placeholder="邮箱" data-i18n-ph="auth_email_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+        <input type="password" id="authPassword" autocomplete="current-password" placeholder="密码（至少6位）" data-i18n-ph="auth_pw_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
         <div id="authError" style="color:var(--primary);font-size:.85rem;display:none"></div>
         <button class="btn btn-primary" id="authSubmitBtn" onclick="submitAuth()" style="width:100%">登录</button>
         <p style="text-align:center;font-size:.85rem;color:var(--text-light)">
@@ -284,15 +303,15 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
       <div id="authPhoneBlock" style="display:none;flex-direction:column;gap:12px">
         <div id="phoneExtraFields" style="display:none;flex-direction:column;gap:12px">
           <div style="display:flex;gap:10px">
-            <input type="text" id="phoneLastName" placeholder="姓" data-i18n-ph="auth_lastname_ph" maxlength="30" style="flex:0 0 30%;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
-            <input type="text" id="phoneFirstName" placeholder="名" data-i18n-ph="auth_firstname_ph" maxlength="30" style="flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+            <input type="text" id="phoneLastName" autocomplete="family-name" placeholder="姓" data-i18n-ph="auth_lastname_ph" maxlength="30" style="flex:0 0 30%;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+            <input type="text" id="phoneFirstName" autocomplete="given-name" placeholder="名" data-i18n-ph="auth_firstname_ph" maxlength="30" style="flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
           </div>
         </div>
         <div style="display:flex;gap:8px">
-          <input type="tel" id="phoneNum" placeholder="手机号" data-i18n-ph="auth_phone_ph" style="flex:1;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+          <input type="tel" id="phoneNum" autocomplete="tel" placeholder="手机号" data-i18n-ph="auth_phone_ph" style="flex:1;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
           <button id="sendOtpBtn" onclick="sendPhoneOtp()" style="flex:0 0 auto;padding:0 14px;border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:10px;font-family:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap">发送验证码</button>
         </div>
-        <input type="text" id="phoneOtpCode" placeholder="6位验证码" data-i18n-ph="auth_otp_ph" maxlength="6" style="display:none;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
+        <input type="text" id="phoneOtpCode" autocomplete="one-time-code" inputmode="numeric" placeholder="6位验证码" data-i18n-ph="auth_otp_ph" maxlength="6" style="display:none;padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.95rem">
         <div id="phoneAuthError" style="color:var(--primary);font-size:.85rem;display:none"></div>
         <button class="btn btn-primary" id="verifyOtpBtn" onclick="verifyPhoneOtp()" style="width:100%;display:none">验证并登录</button>
         <p style="text-align:center;font-size:.85rem;color:var(--text-light)">
@@ -305,22 +324,22 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
 </div>
 
 <!-- 账户中心 -->
-<div class="cart-modal-overlay" id="accountModal" onclick="if(event.target===this)closeModal('accountModal')">
+<div class="cart-modal-overlay" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" onclick="if(event.target===this)closeModal('accountModal')">
   <div class="cart-modal" style="max-width:480px">
-    <div class="cart-modal-header"><h3 data-i18n="my_account">👤 我的账户</h3><button class="modal-close" onclick="closeModal('accountModal')">&times;</button></div>
+    <div class="cart-modal-header"><h3 id="accountModalTitle" data-i18n="my_account">👤 我的账户</h3><button class="modal-close" onclick="closeModal('accountModal')">&times;</button></div>
     <div class="cart-modal-body" id="accountBody"></div>
   </div>
 </div>
 
 <!-- 新增/编辑地址 -->
-<div class="cart-modal-overlay" id="addressModal" onclick="if(event.target===this)closeModal('addressModal')">
+<div class="cart-modal-overlay" id="addressModal" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle" onclick="if(event.target===this)closeModal('addressModal')">
   <div class="cart-modal" style="max-width:420px">
-    <div class="cart-modal-header"><h3 data-i18n="address_title">收货地址</h3><button class="modal-close" onclick="closeModal('addressModal')">&times;</button></div>
+    <div class="cart-modal-header"><h3 id="addressModalTitle" data-i18n="address_title">收货地址</h3><button class="modal-close" onclick="closeModal('addressModal')">&times;</button></div>
     <div class="cart-modal-body">
       <div style="display:flex;flex-direction:column;gap:12px">
-        <input type="text" id="addrName" placeholder="收件人姓名" data-i18n-ph="addr_name_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit">
-        <input type="tel" id="addrPhone" placeholder="联系电话" data-i18n-ph="addr_phone_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit">
-        <textarea id="addrAddress" placeholder="详细收货地址" data-i18n-ph="addr_address_ph" rows="3" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;resize:vertical"></textarea>
+        <input type="text" id="addrName" autocomplete="name" placeholder="收件人姓名" data-i18n-ph="addr_name_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit">
+        <input type="tel" id="addrPhone" autocomplete="tel" placeholder="联系电话" data-i18n-ph="addr_phone_ph" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit">
+        <textarea id="addrAddress" autocomplete="street-address" placeholder="详细收货地址" data-i18n-ph="addr_address_ph" rows="3" style="padding:12px;border:1px solid var(--border);border-radius:10px;font-family:inherit;resize:vertical"></textarea>
         <div id="addrError" style="color:var(--primary);font-size:.85rem;display:none"></div>
         <button class="btn btn-primary" id="addrSubmitBtn" onclick="submitAddress()" style="width:100%" data-i18n="save_address">保存地址</button>
       </div>
@@ -329,9 +348,9 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
 </div>
 
 <!-- 结算确认 -->
-<div class="cart-modal-overlay" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')">
+<div class="cart-modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" onclick="if(event.target===this)closeModal('checkoutModal')">
   <div class="cart-modal" style="max-width:460px">
-    <div class="cart-modal-header"><h3 data-i18n="checkout_title">确认订单</h3><button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button></div>
+    <div class="cart-modal-header"><h3 id="checkoutModalTitle" data-i18n="checkout_title">确认订单</h3><button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button></div>
     <div class="cart-modal-body" id="checkoutBody"></div>
   </div>
 </div>
@@ -352,6 +371,8 @@ if(!LANGS.includes(currentLang))currentLang='en';
 const I18N={
 zh:{
 page_title:"True North Finds · 中国好物直达加拿大",
+meta_description:"True North Finds · 中国好物直达加拿大：精选中国节日礼品，加元结算，加拿大本地派送。",
+nav_label:"主导航",
 tagline:"从中国精选节日好物，直送加拿大 · 质检·打包·发货，全程透明可追踪",
 cart:"购物袋",login:"登录",register:"注册",
 products_title:"精选商品",products_sub:"中国精选节日好物",
@@ -431,10 +452,12 @@ order_pending:"⏳ 订单已提交，等待付款确认",
 order_paid:"📦 您的付款已经收到，正在打包中...",
 order_shipped:"🚚 包裹已发出，物流跟踪号码：{tn}",
 order_shipped_no_tn:"🚚 包裹已发出，物流跟踪号码：（待补充）",
-order_completed:"✅ 包裹已投递",order_cancelled:"❌ 订单已取消"
+order_completed:"✅ 包裹已投递",order_cancelled:"❌ 订单已取消",close_btn:"关闭",skip_to_products:"跳到商品",qty_label:"数量",qty_dec:"减少数量",qty_inc:"增加数量",remove_item:"删除商品",img_prev:"上一张图片",img_next:"下一张图片",sort_label:"排序方式",results_count:"共 {n} 件商品",thumb_label:"查看图片 {n}"
 },
 en:{
 page_title:"True North Finds · Chinese Finds, Delivered in Canada",
+meta_description:"True North Finds · Hand-picked Chinese holiday gifts, paid in CAD, delivered locally across Canada.",
+nav_label:"Main navigation",
 tagline:"Hand-picked holiday finds from China, delivered across Canada",
 cart:"Shopping Bag",login:"Log in",register:"Sign up",
 products_title:"Featured Products",products_sub:"Hand-picked holiday finds from China",
@@ -514,10 +537,12 @@ order_pending:"⏳ Order submitted — awaiting payment confirmation",
 order_paid:"📦 Payment received — packing your order…",
 order_shipped:"🚚 Shipped — tracking number: {tn}",
 order_shipped_no_tn:"🚚 Shipped — tracking number: (to be added)",
-order_completed:"✅ Delivered",order_cancelled:"❌ Order cancelled"
+order_completed:"✅ Delivered",order_cancelled:"❌ Order cancelled",close_btn:"Close",skip_to_products:"Skip to products",qty_label:"Quantity",qty_dec:"Decrease quantity",qty_inc:"Increase quantity",remove_item:"Remove item",img_prev:"Previous image",img_next:"Next image",sort_label:"Sort by",results_count:"{n} products",thumb_label:"View image {n}"
 },
 fr:{
 page_title:"True North Finds · Trouvailles de Chine, livrées au Canada",
+meta_description:"True North Finds · Trouvailles festives choisies en Chine, livrées partout au Canada, paiement en dollars canadiens.",
+nav_label:"Navigation principale",
 tagline:"Des trouvailles festives choisies en Chine, livrées partout au Canada",
 cart:"Panier",login:"Connexion",register:"S'inscrire",
 products_title:"Produits en vedette",products_sub:"Trouvailles festives choisies en Chine",
@@ -597,12 +622,18 @@ order_pending:"⏳ Commande envoyée — en attente de confirmation du paiement"
 order_paid:"📦 Paiement reçu — préparation de votre commande…",
 order_shipped:"🚚 Colis expédié — numéro de suivi : {tn}",
 order_shipped_no_tn:"🚚 Colis expédié — numéro de suivi : (à venir)",
-order_completed:"✅ Colis livré",order_cancelled:"❌ Commande annulée"
+order_completed:"✅ Colis livré",order_cancelled:"❌ Commande annulée",close_btn:"Fermer",skip_to_products:"Aller aux produits",qty_label:"Quantité",qty_dec:"Diminuer la quantité",qty_inc:"Augmenter la quantité",remove_item:"Retirer l'article",img_prev:"Image précédente",img_next:"Image suivante",sort_label:"Trier par",results_count:"{n} produits",thumb_label:"Voir l'image {n}"
 }
 };
 function t(key,vars){let s=(I18N[currentLang]&&I18N[currentLang][key])||I18N.zh[key]||key;if(vars){for(const k in vars)s=s.split('{'+k+'}').join(vars[k])}return s}
 // 统一价格格式：两位小数 + CAD（2026-11-15 修复：价格显示不统一、缺币种）
 function fmtPrice(n){return '$'+Number(n||0).toFixed(2)+' CAD'}
+// HTML-escape data-driven strings interpolated into innerHTML templates
+// (product/category names, descriptions, order item names, user addresses).
+// Without this, a name containing " breaks the img alt="..." attribute:
+// EN name '"Smooth sailing" sailboat...' rendered as alt="" smooth="" ...
+// and & < > corrupt text nodes. (Grok review 2026-12-01)
+function escHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 const CAT_I18N={
 all:{zh:"全部",en:"All",fr:"Tout"},
 food:{zh:"食品",en:"Food",fr:"Alimentation"},
@@ -815,10 +846,14 @@ function getLevelName(name){
   return name;
 }
 function applyStaticI18n(){
+  const _nv=document.getElementById('mainNav');if(_nv)_nv.setAttribute('aria-label',t('nav_label'));
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);el.setAttribute('aria-label',t(el.dataset.i18nPh))});
+  document.querySelectorAll('.modal-close').forEach(b=>b.setAttribute('aria-label',t('close_btn')));
+  const _ss=document.getElementById('sortSelect');if(_ss)_ss.setAttribute('aria-label',t('sort_label'));
 }
 function applyAuthModalText(){
+  const _pw=document.getElementById('authPassword');if(_pw)_pw.setAttribute('autocomplete',authMode==='login'?'current-password':'new-password');
   document.getElementById('authModalTitle').textContent=t(authMode==='login'?'login':'register');
   document.getElementById('authSubmitBtn').textContent=t(authMode==='login'?'login':'register');
   document.getElementById('authSwitchText').textContent=t(authMode==='login'?'no_account':'has_account');
@@ -838,7 +873,9 @@ function setLang(lang){
   localStorage.setItem('tnf_lang',lang);
   document.documentElement.lang=lang==='zh'?'zh-CN':lang;
   document.title=t('page_title');
-  document.querySelectorAll('#langSwitcher .lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  const _md=document.querySelector('meta[name="description"]');if(_md)_md.setAttribute('content',t('meta_description'));
+  const _og=document.querySelector('meta[property="og:description"]');if(_og)_og.setAttribute('content',t('meta_description'));
+  document.querySelectorAll('#langSwitcher .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
   applyStaticI18n();
   applyAuthModalText();
   applyNameFieldOrder();
@@ -854,7 +891,10 @@ function setLang(lang){
 
 // 图片地址解析：商品图可能是完整 URL（Unsplash 等），也可能是站内相对路径，两种都原样使用。
 // 注意：不要再给图片地址拼 vercel.app 前缀——完整 URL 一旦被加前缀就会变成双重地址而破图（2026-11-12 修）。
-function resolveImg(u){if(!u)return '';return String(u).trim();}
+// 图片瘦身（2026-12-01）：拼多多图床（pddpic.com）支持 Qiniu 式 imageMogr2 缩略图；
+// 按展示尺寸分档传 w（卡片 460、详情主图 700=弹窗最大宽、购物车/订单行/缩略图 120），只缩小不放大（> 后缀）；
+// 非 pddpic 图（Unsplash 等，已带 ?w= 参数）与已带 imageMogr2 的地址原样返回。
+function resolveImg(u,w){if(!u)return '';u=String(u).trim();if(!w||u.indexOf('pddpic.com')<0||u.indexOf('imageMogr2')>=0)return u;return u+(u.indexOf('?')>=0?'&':'?')+'imageMogr2/thumbnail/'+w+'x'+w+'%3E';}
 const DEFAULT_PRODUCTS=[
 
 {id:'p1',name:'Maple Brownie 枫糖布朗尼',price:128,desc:'加拿大原产枫糖制作，浓郁香甜，独立包装，适合送礼或自享。每盒12块，保质期6个月。',category:'food',images:['https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&h=400&fit=crop']},
@@ -937,12 +977,14 @@ function renderAll(){renderFilters();renderProducts();updateCartUI()}
 
 let cart={};try{const _c=JSON.parse(localStorage.getItem('tnf_cart')||'{}');if(_c&&typeof _c==='object')cart=_c}catch(e){}
 function saveCart(){try{localStorage.setItem('tnf_cart',JSON.stringify(cart))}catch(e){}}
-function addToCart(id,btn){
-  cart[id]=(cart[id]||0)+1;saveCart();updateCartUI();showToast(t('toast_added'));
+const MAX_QTY=99; // single-item cap: no number input exists, this bounds +/- clicks
+function addToCart(id,btn,qty){
+  cart[id]=Math.min((cart[id]||0)+(qty||1),MAX_QTY);saveCart();updateCartUI();showToast(t('toast_added'));
   if(btn){btn.textContent='✓';btn.classList.add('added');setTimeout(()=>{btn.textContent='+';btn.classList.remove('added')},1200)}
 }
+function changeDetailQty(d){detailQty=Math.max(1,Math.min(MAX_QTY,detailQty+d));var el=document.getElementById('detailQtyVal');if(el)el.textContent=detailQty}
 function removeFromCart(id){delete cart[id];saveCart();updateCartUI()}
-function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];saveCart();updateCartUI()}
+function changeQty(id,delta){cart[id]=Math.min((cart[id]||0)+delta,MAX_QTY);if(cart[id]<=0)delete cart[id];saveCart();updateCartUI()}
 function updateCartUI(){
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
   const badge=document.getElementById('cartCount');
@@ -958,22 +1000,84 @@ function updateCartUI(){
     total+=lineTotal;
     const tiers=tiersByProduct[p.id];
     const tierHint=tiers?`<div style="font-size:.72rem;color:var(--success)">${t('tier_hint')}</div>`:'';
-    const img=p.images&&p.images[0]?`<img src="${resolveImg(p.images[0])}" alt="">`:'📦';
-    return`<div class="cart-item"><div class="cart-item-img">${img}</div><div class="cart-item-info"><h4>${getProductName(p)}</h4><div class="price">${fmtPrice(lineTotal)}${qty>1?` <span style="font-size:.7rem;color:var(--text-light);font-weight:400">(${qty} ${t('pieces')})</span>`:''}</div>${tierHint}<div class="cart-item-qty"><button class="qty-btn" onclick="changeQty('${id}',-1)">−</button><span>${qty}</span><button class="qty-btn" onclick="changeQty('${id}',1)">+</button><button class="qty-btn" onclick="removeFromCart('${id}')" style="margin-left:auto;color:var(--primary)">🗑️</button></div></div></div>`
+    const img=p.images&&p.images[0]?`<img src="${resolveImg(p.images[0],120)}" alt="${escHtml(getProductName(p))}">`:'📦';
+    return`<div class="cart-item"><div class="cart-item-img">${img}</div><div class="cart-item-info"><h4>${escHtml(getProductName(p))}</h4><div class="price">${fmtPrice(lineTotal)}${qty>1?` <span style="font-size:.7rem;color:var(--text-light);font-weight:400">(${qty} ${t('pieces')})</span>`:''}</div>${tierHint}<div class="cart-item-qty"><button class="qty-btn" onclick="changeQty('${id}',-1)" aria-label="${t('qty_dec')}">−</button><span>${qty}</span><button class="qty-btn" onclick="changeQty('${id}',1)" aria-label="${t('qty_inc')}">+</button><button class="qty-btn" onclick="removeFromCart('${id}')" aria-label="${t('remove_item')}: ${escHtml(getProductName(p))}" style="margin-left:auto;color:var(--primary)">🗑️</button></div></div></div>`
   }).join('');
   document.getElementById('cartTotal').textContent=fmtPrice(total);footer.style.display='block'
 }
-function toggleCart(){var cm=document.getElementById('cartModal');if(!cm.classList.contains('active'))closeOtherModals('cartModal');cm.classList.toggle('active')}
+function toggleCart(){var cm=document.getElementById('cartModal');if(cm.classList.contains('active')){cm.classList.remove('active');modalReturnFocus('cartModal')}else{closeOtherModals('cartModal');cm.classList.add('active');modalTakeFocus('cartModal')}}
 
 // ===================== 登录 / 注册 =====================
 let currentCustomer=null,currentLevel=null,authMode='login',authChannel='email',otpSent=false;
 const MODAL_IDS=['detailModal','cartModal','authModal','accountModal','addressModal','checkoutModal'];
+// 2026-12-06 01:00 积压改进：弹窗焦点管理（Grok 12-04 评审“弹窗焦点管理缺失”属实，延期至今）。
+// 焦点栈：打开弹窗时压入 {id, trigger}，关闭时弹出并把焦点还给触发元素；
+// 叠层场景（账户→地址，keepOthers=true）按栈顺序逐层返回；closeOtherModals 旁路关闭
+// 只丢弃栈项、不还焦点（新弹窗正要接管焦点）；Tab 在最顶层活动弹窗内首尾循环。
+var modalFocusStack=[];
+function modalFocusables(modalEl){
+  var els=modalEl.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+  var out=[];
+  for(var i=0;i<els.length;i++){var el=els[i];if(el.offsetParent!==null||el===document.activeElement)out.push(el);}
+  return out;
+}
+function modalTakeFocus(id){
+  var modal=document.getElementById(id);if(!modal)return;
+  for(var i=modalFocusStack.length-1;i>=0;i--){
+    if(modalFocusStack[i].id===id){
+      if(modal.classList.contains('active')){
+        // 重开已打开的弹窗（如语言切换重渲染详情）：保留原触发元素，只重聚焦点。
+        // 否则触发元素会被记成弹窗自身的 × 按钮，关闭时还焦点会因该按钮已隐藏而跳过。
+        var f0=modalFocusables(modal);
+        if(f0.length)f0[0].focus();
+        return;
+      }
+      modalFocusStack.splice(i,1); // 残留旧栈项：先清掉再按正常路径压入
+      break;
+    }
+  }
+  var trigger=(document.activeElement&&document.activeElement!==document.body)?document.activeElement:null;
+  modalFocusStack.push({id:id,trigger:trigger});
+  var f=modalFocusables(modal);
+  if(f.length){f[0].focus();}else{modal.setAttribute('tabindex','-1');modal.focus();}
+}
+function modalReturnFocus(id){
+  for(var i=modalFocusStack.length-1;i>=0;i--){
+    if(modalFocusStack[i].id===id){
+      var entry=modalFocusStack.splice(i,1)[0];
+      var tr=entry.trigger;
+      if(tr&&document.contains(tr)&&tr.offsetParent!==null)tr.focus();
+      return;
+    }
+  }
+}
+function modalDropFocus(id){
+  for(var i=modalFocusStack.length-1;i>=0;i--){if(modalFocusStack[i].id===id){modalFocusStack.splice(i,1);return;}}
+}
+function modalTrapTab(e){
+  if(!e||e.key!=='Tab')return;
+  var top=null;
+  for(var i=modalFocusStack.length-1;i>=0;i--){
+    var el=document.getElementById(modalFocusStack[i].id);
+    if(el&&el.classList.contains('active')){top=el;break;}
+  }
+  if(!top)return;
+  var f=modalFocusables(top);
+  if(!f.length)return;
+  var first=f[0],last=f[f.length-1];
+  if(e.shiftKey){
+    if(document.activeElement===first||!top.contains(document.activeElement)){e.preventDefault();last.focus();}
+  }else{
+    if(document.activeElement===last||!top.contains(document.activeElement)){e.preventDefault();first.focus();}
+  }
+}
+document.addEventListener('keydown',modalTrapTab);
 // 2026-11-27 修复：一次只允许一个弹窗（Grok 评审 P1 弹窗叠加属实）。
 // openModal 默认先关其他弹窗；openAddressModal 从账户页打开时传 keepOthers=true，
 // 保留“账户→地址→保存后回到账户”的叠层返回路径。
-function closeOtherModals(exceptId){MODAL_IDS.forEach(function(mid){if(mid!==exceptId){var el=document.getElementById(mid);if(el&&el.classList.contains('active')){el.classList.remove('active');if(mid==='detailModal')document.body.style.overflow=''}}})}
-function openModal(id,keepOthers){if(!keepOthers)closeOtherModals(id);document.getElementById(id).classList.add('active')}
-function closeModal(id){document.getElementById(id).classList.remove('active')}
+function closeOtherModals(exceptId){MODAL_IDS.forEach(function(mid){if(mid!==exceptId){var el=document.getElementById(mid);if(el&&el.classList.contains('active')){el.classList.remove('active');modalDropFocus(mid);if(mid==='detailModal')document.body.style.overflow=''}}})}
+function openModal(id,keepOthers){if(!keepOthers)closeOtherModals(id);document.getElementById(id).classList.add('active');modalTakeFocus(id)}
+function closeModal(id){document.getElementById(id).classList.remove('active');modalReturnFocus(id)}
 function switchAuthChannel(channel){
   authChannel=channel;
   document.getElementById('authEmailBlock').style.display=channel==='email'?'flex':'none';
@@ -1170,8 +1274,8 @@ async function renderAccountBody(){
     <div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px">
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
-          <div style="font-weight:600;font-size:.9rem">${a.receiver_name} ${a.phone}</div>
-          <div style="font-size:.85rem;color:var(--text-light);margin-top:4px">${a.address}</div>
+          <div style="font-weight:600;font-size:.9rem">${escHtml(a.receiver_name)} ${escHtml(a.phone)}</div>
+          <div style="font-size:.85rem;color:var(--text-light);margin-top:4px">${escHtml(a.address)}</div>
         </div>
         <button onclick="editAddressById('${a.id}')" style="border:none;background:none;color:var(--primary);font-size:.8rem;cursor:pointer;white-space:nowrap">${t('edit')}</button>
       </div>
@@ -1182,8 +1286,8 @@ async function renderAccountBody(){
       const p=productsForLookup.find(x=>x.id===it.product_id);
       const img=p&&p.images&&p.images[0]?p.images[0]:'';
       return `<div style="display:flex;gap:10px;align-items:center;padding:6px 0">
-        <div style="width:44px;height:44px;border-radius:8px;background:var(--bg);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.2rem">${img?`<img src="${resolveImg(img)}" style="width:100%;height:100%;object-fit:cover">`:'📦'}</div>
-        <div style="flex:1;min-width:0"><div style="font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${it.name}</div><div style="font-size:.75rem;color:var(--text-light)">x${it.qty}</div></div>
+        <div style="width:44px;height:44px;border-radius:8px;background:var(--bg);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.2rem">${img?`<img src="${resolveImg(img,120)}" alt="${escHtml(it.name)}" style="width:100%;height:100%;object-fit:cover">`:'📦'}</div>
+        <div style="flex:1;min-width:0"><div style="font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(it.name)}</div><div style="font-size:.75rem;color:var(--text-light)">x${it.qty}</div></div>
         <div style="font-size:.85rem;font-weight:600">${fmtPrice(it.line_total)}</div>
       </div>`;
     }).join('');
@@ -1205,7 +1309,7 @@ async function renderAccountBody(){
     <div style="background:var(--bg);border-radius:14px;padding:16px;margin-bottom:16px">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-weight:700;font-size:1.05rem">${currentLevel?getLevelName(currentLevel.name):getLevelName('普通会员')}</div>
+          <div style="font-weight:700;font-size:1.05rem">${escHtml(currentLevel?getLevelName(currentLevel.name):getLevelName('普通会员'))}</div>
           <div style="font-size:.8rem;color:var(--text-light)">${t('total_spent')} ${fmtPrice(currentCustomer.total_spend||0)}</div>
         </div>
         <div style="text-align:right">
@@ -1225,10 +1329,10 @@ async function renderAccountBody(){
 function orderStatusLabel(o){
   if(o.status==='pending')return t('order_pending');
   if(o.status==='paid')return t('order_paid');
-  if(o.status==='shipped')return o.tracking_number?t('order_shipped',{tn:o.tracking_number}):t('order_shipped_no_tn');
+  if(o.status==='shipped')return o.tracking_number?t('order_shipped',{tn:escHtml(o.tracking_number)}):t('order_shipped_no_tn');
   if(o.status==='completed')return t('order_completed');
   if(o.status==='cancelled')return t('order_cancelled');
-  return o.status;
+  return escHtml(o.status);
 }
 function reopenPayment(orderId,amount){drawPaymentStep(orderId,amount);openModal('checkoutModal')}
 
@@ -1317,7 +1421,7 @@ function drawCheckout(){
     const p=products.find(x=>x.id===id);if(!p)return'';
     const lineTotal=computeLineTotal(p,qty);
     goodsAmount+=lineTotal;
-    return `<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0"><span>${getProductName(p)} x${qty}</span><span>${fmtPrice(lineTotal)}</span></div>`;
+    return `<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0"><span>${escHtml(getProductName(p))} x${qty}</span><span>${fmtPrice(lineTotal)}</span></div>`;
   }).join('');
   const shipping=0; // 加拿大本地派送目前免运费，运费政策待定
   const discountPercent=currentLevel?Number(currentLevel.discount_percent):0;
@@ -1335,7 +1439,7 @@ function drawCheckout(){
     </div>
     <div style="margin-bottom:14px">${itemsHtml}</div>
     <div style="margin-bottom:12px">
-      <label style="font-size:.85rem;color:var(--text-light);display:block;margin-bottom:6px">${t('address_title')}</label>
+      <label for="checkoutAddrSelect" style="font-size:.85rem;color:var(--text-light);display:block;margin-bottom:6px">${t('address_title')}</label>
       <select id="checkoutAddrSelect" onchange="checkoutSelectedAddr=this.value" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-family:inherit">${addrOptions}</select>
     </div>
     ${canRedeem?`
@@ -1399,7 +1503,7 @@ function renderFilters(){
   const products=getProducts();
   const cats=getCategories().filter(c=>c.id==='all'||products.some(p=>p.category===c.id));
   if(currentFilter!=='all'&&!cats.some(c=>c.id===currentFilter))currentFilter='all';
-  document.getElementById('filters').innerHTML=cats.map(c=>{const d=getHolidayDate(c.id);return`<button class="filter-btn ${c.id===currentFilter?'active':''}" data-filter="${c.id}" onclick="filterProducts('${c.id}')">${getCategoryName(c.id)}${d?` <span style="font-size:.72em;opacity:.65;font-weight:400">· ${d}</span>`:''}</button>`}).join('')
+  document.getElementById('filters').innerHTML=cats.map(c=>{const d=getHolidayDate(c.id);return`<button class="filter-btn ${c.id===currentFilter?'active':''}" data-filter="${c.id}" aria-pressed="${c.id===currentFilter?'true':'false'}" onclick="filterProducts('${c.id}')">${escHtml(getCategoryName(c.id))}${d?` <span style="font-size:.72em;opacity:.65;font-weight:400">· ${d}</span>`:''}</button>`}).join('')
   updateFilterFade();
 }
 // 2026-11-20: fade affordance for the scrollable filter strip — hide the
@@ -1413,11 +1517,13 @@ function filterProducts(filter){currentFilter=filter;renderFilters();renderProdu
 function renderProducts(){
   const products=getProducts();
   const grid=document.getElementById('productsGrid');
-  if(!dataLoaded){grid.innerHTML=`<div class="empty-products" style="grid-column:1/-1"><div class="empty-products-icon">⏳</div><p>${t('loading')}</p></div>`;return}
+  const rc=document.getElementById('resultsCount');
+  if(!dataLoaded){if(rc)rc.textContent='';grid.innerHTML=`<div class="empty-products" style="grid-column:1/-1"><div class="empty-products-icon">⏳</div><p>${t('loading')}</p></div>`;return}
   let filtered=currentFilter==='all'?products:products.filter(p=>p.category===currentFilter);
   if(searchQuery){filtered=filtered.filter(p=>((getProductName(p)||'')+' '+(getProductDesc(p)||'')+' '+(p.name||'')+' '+(p.desc||'')).toLowerCase().includes(searchQuery))}
   if(currentSort==='price-asc')filtered=filtered.slice().sort((a,b)=>a.price-b.price);
   else if(currentSort==='price-desc')filtered=filtered.slice().sort((a,b)=>b.price-a.price);
+  if(rc)rc.textContent=t('results_count',{n:filtered.length});
   if(filtered.length===0){grid.innerHTML=`<div class="empty-products" style="grid-column:1/-1"><div class="empty-products-icon">📦</div><p>${searchQuery?t('no_search_results'):t('no_products')}</p></div>`;return}
   grid.innerHTML=filtered.map(p=>{
     const img=p.images&&p.images[0]?p.images[0]:'';
@@ -1426,8 +1532,8 @@ function renderProducts(){
     const idx=productImageIndex[p.id]||0;
     const currentImg=p.images&&p.images[idx]?p.images[idx]:img;
     const dotsHtml=hasMultiple?`<div class="img-dots">${p.images.map((_,i)=>`<div class="img-dot ${i===idx?'active':''}"></div>`).join('')}</div>`:'';
-    const navHtml=hasMultiple?`<button class="img-nav prev" onclick="event.stopPropagation();cycleImage('${p.id}',-1)">‹</button><button class="img-nav next" onclick="event.stopPropagation();cycleImage('${p.id}',1)">›</button>`:'';
-    return`<div class="product-card" onclick="openDetail('${p.id}')"><div class="product-img-wrap"><img src="${resolveImg(currentImg)}" alt="${getProductName(p)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=font-size:2rem;display:flex;align-items:center;justify-content:center;height:100%>📦</div>')">${dotsHtml}${navHtml}</div><div class="product-info"><span class="product-tag">${catName}</span><h3>${getProductName(p)}</h3><div class="product-price-row"><div class="product-price">${fmtPrice(p.price)}</div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${p.id}',this)" title="${t('add_to_cart')}">+</button></div></div></div>`
+    const navHtml=hasMultiple?`<button class="img-nav prev" aria-label="${t('img_prev')}: ${escHtml(getProductName(p))}" onclick="event.stopPropagation();cycleImage('${p.id}',-1)">‹</button><button class="img-nav next" aria-label="${t('img_next')}: ${escHtml(getProductName(p))}" onclick="event.stopPropagation();cycleImage('${p.id}',1)">›</button>`:'';
+    return`<div class="product-card" onclick="openDetail('${p.id}')"><div class="product-img-wrap"><img src="${resolveImg(currentImg,460)}" alt="${escHtml(getProductName(p))}" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=font-size:2rem;display:flex;align-items:center;justify-content:center;height:100%>📦</div>')">${dotsHtml}${navHtml}</div><div class="product-info"><span class="product-tag">${escHtml(catName)}</span><h3><button type="button" class="product-title-btn" onclick="event.stopPropagation();openDetail('${p.id}')">${escHtml(getProductName(p))}</button></h3><div class="product-price-row"><div class="product-price">${fmtPrice(p.price)}</div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${p.id}',this)" title="${t('add_to_cart')}" aria-label="${t('add_to_cart')}: ${escHtml(getProductName(p))}">+</button></div></div></div>`
   }).join('')
 }
 function cycleImage(productId,dir){
@@ -1440,24 +1546,24 @@ function cycleImage(productId,dir){
 }
 function getCategoryName(catId){const tr=CAT_I18N[catId];if(tr&&tr[currentLang])return tr[currentLang];const cats=getCategories();const c=cats.find(x=>x.id===catId);return c?c.name:catId}
 
-let currentDetailProduct=null,detailImageIndex=0;
+let currentDetailProduct=null,detailImageIndex=0,detailQty=1;
 function openDetail(id){
   const products=getProducts();
   const p=products.find(x=>x.id===id);
   if(!p)return;
-  currentDetailProduct=p;detailImageIndex=0;
+  currentDetailProduct=p;detailImageIndex=0;detailQty=1;
   const catName=getCategoryName(p.category);
   const images=p.images&&p.images.length>0?p.images:[''];
   const imgFallback=`this.style.display='none';this.insertAdjacentHTML('afterend','<div style=display:flex;align-items:center;justify-content:center;height:100%;width:100%;font-size:1.6rem;color:var(--text-light)>📦</div>')`;
-  const thumbsHtml=images.length>1?`<div class="detail-thumbs">${images.map((img,i)=>`<img src="${resolveImg(img)}" alt="" class="detail-thumb ${i===0?'active':''}" onclick="setDetailImage(${i})" loading="lazy" onerror="${imgFallback}">`).join('')}</div>`:'';
+  const thumbsHtml=images.length>1?`<div class="detail-thumbs">${images.map((img,i)=>`<button type="button" class="detail-thumb-btn" aria-label="${t('thumb_label',{n:i+1})}" aria-pressed="${i===0?'true':'false'}" onclick="setDetailImage(${i})"><img src="${resolveImg(img,120)}" alt="" class="detail-thumb ${i===0?'active':''}" loading="lazy" onerror="${imgFallback}"></button>`).join('')}</div>`:'';
   const shownName=getProductName(p);
   const shownDesc=getProductDesc(p);
-  const descHtml=(shownDesc&&shownDesc!==shownName)?`<p class="detail-desc">${shownDesc}</p>`:'';
-  document.getElementById('detailBody').innerHTML=`<div class="detail-gallery"><img src="${resolveImg(images[0])}" id="detailMainImg" alt="${getProductName(p)}" loading="lazy" onerror="${imgFallback}"></div>${thumbsHtml}<div class="detail-info"><span class="tag">${catName}</span><h2>${shownName}</h2><div class="detail-price">${fmtPrice(p.price)}</div>${descHtml}<div class="detail-actions"><button class="btn btn-primary" onclick="addToCart('${p.id}',null);closeDetail()">${t('add_to_cart')}</button><button class="btn btn-outline" onclick="closeDetail()">${t('continue_browsing')}</button></div></div>`;
-  closeOtherModals('detailModal');document.getElementById('detailModal').classList.add('active');document.body.style.overflow='hidden'
+  const descHtml=(shownDesc&&shownDesc!==shownName)?`<p class="detail-desc">${escHtml(shownDesc)}</p>`:'';
+  document.getElementById('detailBody').innerHTML=`<div class="detail-gallery"><img src="${resolveImg(images[0],700)}" id="detailMainImg" alt="${escHtml(getProductName(p))}" loading="lazy" onerror="${imgFallback}"></div>${thumbsHtml}<div class="detail-info"><span class="tag">${escHtml(catName)}</span><h2>${escHtml(shownName)}</h2><div class="detail-price">${fmtPrice(p.price)}</div>${descHtml}<div class="detail-qty"><span>${t('qty_label')}</span><button class="qty-btn" onclick="changeDetailQty(-1)" aria-label="${t('qty_dec')}">−</button><span id="detailQtyVal">1</span><button class="qty-btn" onclick="changeDetailQty(1)" aria-label="${t('qty_inc')}">+</button></div><div class="detail-actions"><button class="btn btn-primary" onclick="addToCart('${p.id}',null,detailQty);closeDetail()">${t('add_to_cart')}</button><button class="btn btn-outline" onclick="closeDetail()">${t('continue_browsing')}</button></div></div>`;
+  closeOtherModals('detailModal');document.getElementById('detailModal').classList.add('active');document.body.style.overflow='hidden';modalTakeFocus('detailModal')
 }
-function setDetailImage(idx){if(!currentDetailProduct)return;detailImageIndex=idx;document.getElementById('detailMainImg').src=currentDetailProduct.images[idx];document.querySelectorAll('.detail-thumb').forEach((t,i)=>t.classList.toggle('active',i===idx))}
-function closeDetail(){document.getElementById('detailModal').classList.remove('active');document.body.style.overflow=''}
+function setDetailImage(idx){if(!currentDetailProduct)return;detailImageIndex=idx;document.getElementById('detailMainImg').src=resolveImg(currentDetailProduct.images[idx],700);document.querySelectorAll('.detail-thumb').forEach((t,i)=>t.classList.toggle('active',i===idx));document.querySelectorAll('.detail-thumb-btn').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx?'true':'false'))}
+function closeDetail(){document.getElementById('detailModal').classList.remove('active');document.body.style.overflow='';modalReturnFocus('detailModal')}
 function showToast(msg,duration){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),duration||2000)}
 
 // 访问次数统计（静默执行，失败不影响页面）
