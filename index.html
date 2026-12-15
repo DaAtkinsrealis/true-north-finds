@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://truenorthfinds.com/">
 <meta property="og:image" content="https://truenorthfinds.com/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truenorthfinds.com/icon-512.png">
+<meta name="twitter:image" content="https://truenorthfinds.com/apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -483,7 +483,7 @@ auth_email_ph:"Email",auth_pw_ph:"Password (min. 6 characters)",
 auth_forgot:"Forgot password?",auth_otp_ph:"6-digit code",
 addr_name_ph:"Recipient name",addr_phone_ph:"Contact phone",addr_address_ph:"Detailed address",
 checkout_title:"Confirm Order",
-cloud_online:"Cloud sync",cloud_offline:"Local mode",cloud_loading:"Syncing…",sort_default:"Default",sort_price_asc:"Price: Low to High",sort_price_desc:"Price: High to Low",
+cloud_online:"Cloud sync",cloud_offline:"Local mode",cloud_loading:"Syncing…",sort_default:"Default order",sort_price_asc:"Price: Low to High",sort_price_desc:"Price: High to Low",
 toast_added:"Added to your bag!",
 toast_otp_sent:"Verification code sent — please check your messages",
 toast_register_check_email:"Registered! Please check your email and click the confirmation link to log in",
@@ -568,7 +568,7 @@ auth_email_ph:"Courriel",auth_pw_ph:"Mot de passe (min. 6 caractères)",
 auth_forgot:"Mot de passe oublié ?",auth_otp_ph:"Code à 6 chiffres",
 addr_name_ph:"Nom du destinataire",addr_phone_ph:"Téléphone",addr_address_ph:"Adresse complète",
 checkout_title:"Confirmer la commande",
-cloud_online:"Synchronisé",cloud_offline:"Mode local",cloud_loading:"Synchronisation…",sort_default:"Par défaut",sort_price_asc:"Prix croissant",sort_price_desc:"Prix décroissant",
+cloud_online:"Synchronisé",cloud_offline:"Mode local",cloud_loading:"Synchronisation…",sort_default:"Ordre par défaut",sort_price_asc:"Prix croissant",sort_price_desc:"Prix décroissant",
 toast_added:"Ajouté au panier !",
 toast_otp_sent:"Code de vérification envoyé — vérifiez vos messages",
 toast_register_check_email:"Inscription réussie ! Vérifiez votre courriel et cliquez sur le lien de confirmation pour vous connecter.",
@@ -875,6 +875,7 @@ function setLang(lang){
   document.title=t('page_title');
   const _md=document.querySelector('meta[name="description"]');if(_md)_md.setAttribute('content',t('meta_description'));
   const _og=document.querySelector('meta[property="og:description"]');if(_og)_og.setAttribute('content',t('meta_description'));
+  const _ogt=document.querySelector('meta[property="og:title"]');if(_ogt)_ogt.setAttribute('content',t('page_title'));
   document.querySelectorAll('#langSwitcher .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
   applyStaticI18n();
   applyAuthModalText();
