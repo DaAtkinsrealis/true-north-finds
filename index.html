@@ -448,7 +448,7 @@ goods_amount:"商品金额",member_discount:"会员折扣（{level} {pct}%）",
 points_discount:"积分抵扣",shipping:"运费",
 free_shipping:"免运费",submit_order:"提交订单",
 no_search_results:"没有找到相关商品",no_products:"该分类暂无商品",
-add_to_cart:"加入购物袋",continue_browsing:"继续浏览",
+add_to_cart:"加入购物袋",continue_browsing:"继续浏览",copy_link:"复制链接",link_copied:"链接已复制！",
 tier_hint:"已按优惠价计算",pieces:"件",
 welcome_register:"注册成功！欢迎",welcome_back:"欢迎回来",
 order_pending:"⏳ 订单已提交，等待付款确认",
@@ -533,7 +533,7 @@ goods_amount:"Items total",member_discount:"Member discount ({level} {pct}%)",
 points_discount:"Points redeemed",shipping:"Shipping",
 free_shipping:"Free shipping",submit_order:"Place Order",
 no_search_results:"No matching products found",no_products:"No products in this category yet",
-add_to_cart:"Add to Bag",continue_browsing:"Continue browsing",
+add_to_cart:"Add to Bag",continue_browsing:"Continue browsing",copy_link:"Copy link",link_copied:"Link copied!",
 tier_hint:"Discounted price applied",pieces:"pcs",
 welcome_register:"Welcome — registration complete!",welcome_back:"Welcome back",
 order_pending:"⏳ Order submitted — awaiting payment confirmation",
@@ -618,7 +618,7 @@ goods_amount:"Total des articles",member_discount:"Réduction membre ({level} {p
 points_discount:"Points échangés",shipping:"Livraison",
 free_shipping:"Livraison gratuite",submit_order:"Passer la commande",
 no_search_results:"Aucun produit correspondant",no_products:"Aucun produit dans cette catégorie pour le moment",
-add_to_cart:"Ajouter au panier",continue_browsing:"Continuer mes achats",
+add_to_cart:"Ajouter au panier",continue_browsing:"Continuer mes achats",copy_link:"Copier le lien",link_copied:"Lien copié !",
 tier_hint:"Prix réduit appliqué",pieces:"art.",
 welcome_register:"Bienvenue — inscription terminée !",welcome_back:"Bon retour",
 order_pending:"⏳ Commande envoyée — en attente de confirmation du paiement",
@@ -886,7 +886,7 @@ function setLang(lang){
   updateAccountBtn();
   updateCloudStatus(isCloudMode);
   renderFilters();renderProducts();updateCartUI();
-  if(currentDetailProduct)openDetail(currentDetailProduct.id);
+  if(currentDetailProduct&&document.getElementById('detailModal').classList.contains('active'))openDetail(currentDetailProduct.id);
   const co=document.getElementById('checkoutModal');
   if(co&&co.classList.contains('active')&&checkoutAddresses.length)drawCheckout();
   const am=document.getElementById('accountModal');
@@ -941,7 +941,7 @@ async function loadData(){
       tiersByProduct[t.product_id].push({min_qty:t.min_qty,total_price:Number(t.total_price)});
     });
     Object.values(tiersByProduct).forEach(list=>list.sort((a,b)=>b.min_qty-a.min_qty));
-    isCloudMode=true;dataLoaded=true;updateCloudStatus(true);renderAll();
+    isCloudMode=true;dataLoaded=true;updateCloudStatus(true);renderAll();openDetailFromUrl();
     initAuthState();
   }catch(e){
     clearTimeout(loadTimer);
@@ -950,7 +950,7 @@ async function loadData(){
     const localCats=localStorage.getItem('tnf_categories');
     if(localProducts){siteData={products:JSON.parse(localProducts),categories:localCats?JSON.parse(localCats):DEFAULT_CATEGORIES}}
     else{siteData={products:DEFAULT_PRODUCTS,categories:DEFAULT_CATEGORIES}}
-    isCloudMode=false;dataLoaded=true;updateCloudStatus(false);renderAll();
+    isCloudMode=false;dataLoaded=true;updateCloudStatus(false);renderAll();openDetailFromUrl();
     initAuthState();
   }
 }
@@ -1529,7 +1529,7 @@ function renderProducts(){
   else if(currentSort==='price-desc')filtered=filtered.slice().sort((a,b)=>b.price-a.price);
   if(rc)rc.textContent=t('results_count',{n:filtered.length});
   if(filtered.length===0){grid.innerHTML=`<div class="empty-products" style="grid-column:1/-1"><div class="empty-products-icon">📦</div><p>${searchQuery?t('no_search_results'):t('no_products')}</p></div>`;return}
-  grid.innerHTML=filtered.map(p=>{
+  grid.innerHTML=filtered.map((p,pi)=>{
     const img=p.images&&p.images[0]?p.images[0]:'';
     const hasMultiple=p.images&&p.images.length>1;
     const catName=getCategoryName(p.category);
@@ -1537,7 +1537,7 @@ function renderProducts(){
     const currentImg=p.images&&p.images[idx]?p.images[idx]:img;
     const dotsHtml=hasMultiple?`<div class="img-dots">${p.images.map((_,i)=>`<div class="img-dot ${i===idx?'active':''}"></div>`).join('')}</div>`:'';
     const navHtml=hasMultiple?`<button class="img-nav prev" aria-label="${t('img_prev')}: ${escHtml(getProductName(p))}" onclick="event.stopPropagation();cycleImage('${p.id}',-1)">‹</button><button class="img-nav next" aria-label="${t('img_next')}: ${escHtml(getProductName(p))}" onclick="event.stopPropagation();cycleImage('${p.id}',1)">›</button>`:'';
-    return`<div class="product-card" onclick="openDetail('${p.id}')"><div class="product-img-wrap"><img src="${resolveImg(currentImg,460)}" alt="${escHtml(getProductName(p))}" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=font-size:2rem;display:flex;align-items:center;justify-content:center;height:100%>📦</div>')">${dotsHtml}${navHtml}</div><div class="product-info"><span class="product-tag">${escHtml(catName)}</span><h3><button type="button" class="product-title-btn" onclick="event.stopPropagation();openDetail('${p.id}')">${escHtml(getProductName(p))}</button></h3><div class="product-price-row"><div class="product-price">${fmtPrice(p.price)}</div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${p.id}',this)" title="${t('add_to_cart')}" aria-label="${t('add_to_cart')}: ${escHtml(getProductName(p))}">+</button></div></div></div>`
+    return`<div class="product-card" onclick="openDetail('${p.id}')"><div class="product-img-wrap"><img src="${resolveImg(currentImg,460)}" alt="${escHtml(getProductName(p))}" loading="${pi<8?'eager':'lazy'}" decoding="async" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=font-size:2rem;display:flex;align-items:center;justify-content:center;height:100%>📦</div>')">${dotsHtml}${navHtml}</div><div class="product-info"><span class="product-tag">${escHtml(catName)}</span><h3><button type="button" class="product-title-btn" onclick="event.stopPropagation();openDetail('${p.id}')">${escHtml(getProductName(p))}</button></h3><div class="product-price-row"><div class="product-price">${fmtPrice(p.price)}</div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart('${p.id}',this)" title="${t('add_to_cart')}" aria-label="${t('add_to_cart')}: ${escHtml(getProductName(p))}">+</button></div></div></div>`
   }).join('')
 }
 function cycleImage(productId,dir){
@@ -1563,11 +1563,26 @@ function openDetail(id){
   const shownName=getProductName(p);
   const shownDesc=getProductDesc(p);
   const descHtml=(shownDesc&&shownDesc!==shownName)?`<p class="detail-desc">${escHtml(shownDesc)}</p>`:'';
-  document.getElementById('detailBody').innerHTML=`<div class="detail-gallery"><img src="${resolveImg(images[0],700)}" id="detailMainImg" alt="${escHtml(getProductName(p))}" loading="lazy" onerror="${imgFallback}"></div>${thumbsHtml}<div class="detail-info"><span class="tag">${escHtml(catName)}</span><h2>${escHtml(shownName)}</h2><div class="detail-price">${fmtPrice(p.price)}</div>${descHtml}<div class="detail-qty"><span>${t('qty_label')}</span><button class="qty-btn" onclick="changeDetailQty(-1)" aria-label="${t('qty_dec')}">−</button><span id="detailQtyVal">1</span><button class="qty-btn" onclick="changeDetailQty(1)" aria-label="${t('qty_inc')}">+</button></div><div class="detail-actions"><button class="btn btn-primary" onclick="addToCart('${p.id}',null,detailQty);closeDetail()">${t('add_to_cart')}</button><button class="btn btn-outline" onclick="closeDetail()">${t('continue_browsing')}</button></div></div>`;
-  closeOtherModals('detailModal');document.getElementById('detailModal').classList.add('active');document.body.style.overflow='hidden';modalTakeFocus('detailModal')
+  document.getElementById('detailBody').innerHTML=`<div class="detail-gallery"><img src="${resolveImg(images[0],700)}" id="detailMainImg" alt="${escHtml(getProductName(p))}" loading="eager" fetchpriority="high" decoding="async" onerror="${imgFallback}"></div>${thumbsHtml}<div class="detail-info"><span class="tag">${escHtml(catName)}</span><h2>${escHtml(shownName)}</h2><div class="detail-price">${fmtPrice(p.price)}</div>${descHtml}<div class="detail-qty"><span>${t('qty_label')}</span><button class="qty-btn" onclick="changeDetailQty(-1)" aria-label="${t('qty_dec')}">−</button><span id="detailQtyVal">1</span><button class="qty-btn" onclick="changeDetailQty(1)" aria-label="${t('qty_inc')}">+</button></div><div class="detail-actions"><button class="btn btn-primary" onclick="addToCart('${p.id}',null,detailQty);closeDetail()">${t('add_to_cart')}</button><button class="btn btn-outline" onclick="closeDetail()">${t('continue_browsing')}</button><button class="btn btn-outline" style="flex:0 0 auto" onclick="shareProductLink('${p.id}')">${t('copy_link')}</button></div></div>`;
+  closeOtherModals('detailModal');document.getElementById('detailModal').classList.add('active');document.body.style.overflow='hidden';modalTakeFocus('detailModal');
+  try{history.replaceState(null,'',location.pathname+'?p='+encodeURIComponent(p.id))}catch(e){}
+  images.slice(1).forEach(function(u){if(u){var im=new Image();im.src=resolveImg(u,700)}});
+}
+// 2026-12-18: shareable product link (?p=<id>); Grok review found no per-product URL
+function shareProductLink(id){
+  const url=location.origin+location.pathname+'?p='+encodeURIComponent(id);
+  const p=getProducts().find(x=>x.id===id);
+  if(navigator.share){navigator.share({title:p?getProductName(p):document.title,url:url}).catch(function(){});return}
+  const done=function(){showToast(t('link_copied'))};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){fallbackCopy(url);done()})}
+  else{fallbackCopy(url);done()}
+}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}
+function openDetailFromUrl(){
+  try{const id=new URLSearchParams(location.search).get('p');if(id&&getProducts().some(x=>x.id===id))openDetail(id)}catch(e){}
 }
 function setDetailImage(idx){if(!currentDetailProduct)return;detailImageIndex=idx;document.getElementById('detailMainImg').src=resolveImg(currentDetailProduct.images[idx],700);document.querySelectorAll('.detail-thumb').forEach((t,i)=>t.classList.toggle('active',i===idx));document.querySelectorAll('.detail-thumb-btn').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx?'true':'false'))}
-function closeDetail(){document.getElementById('detailModal').classList.remove('active');document.body.style.overflow='';modalReturnFocus('detailModal')}
+function closeDetail(){document.getElementById('detailModal').classList.remove('active');document.body.style.overflow='';currentDetailProduct=null;try{if(new URLSearchParams(location.search).has('p'))history.replaceState(null,'',location.pathname)}catch(e){}modalReturnFocus('detailModal')}
 function showToast(msg,duration){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),duration||2000)}
 
 // 访问次数统计（静默执行，失败不影响页面）
