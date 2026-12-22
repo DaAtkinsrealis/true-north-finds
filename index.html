@@ -11,8 +11,15 @@
 <meta property="og:description" content="True North Finds · 中国好物直达加拿大：精选中国节日礼品，加元结算。">
 <meta property="og:url" content="https://truenorthfinds.com/">
 <link rel="canonical" href="https://truenorthfinds.com/">
+<link rel="alternate" hreflang="en" href="https://truenorthfinds.com/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://truenorthfinds.com/?lang=fr">
+<link rel="alternate" hreflang="zh-CN" href="https://truenorthfinds.com/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://truenorthfinds.com/">
 <meta property="og:image" content="https://truenorthfinds.com/apple-touch-icon.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="180">
+<meta property="og:image:height" content="180">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://truenorthfinds.com/apple-touch-icon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -27,7 +34,7 @@
 <link rel="preconnect" href="https://cyaegfnkjwwdsjkfnlfl.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#E2434A;--primary-dark:#B8262F;--accent:#D9A84E;--bg:#121014;--card:#1C191E;--card-2:#242027;--text:#F4EFE8;--text-light:#9C958F;--border:#322D33;--input-bg:#17151A;--success:#3FA86B;--shadow:0 2px 14px rgba(0,0,0,.35);--shadow-hover:0 16px 44px rgba(0,0,0,.5)}
+:root{--primary:#E2434A;--primary-text:#EE5A60;--primary-dark:#B8262F;--accent:#D9A84E;--bg:#121014;--card:#1C191E;--card-2:#242027;--text:#F4EFE8;--text-light:#9C958F;--border:#322D33;--input-bg:#17151A;--success:#3FA86B;--shadow:0 2px 14px rgba(0,0,0,.35);--shadow-hover:0 16px 44px rgba(0,0,0,.5)}
 *{margin:0;padding:0;box-sizing:border-box}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],textarea,select{background:var(--input-bg);color:var(--text);font-family:inherit}
@@ -113,7 +120,7 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .product-tag{display:inline-block;background:var(--card-2);color:var(--accent);padding:2px 7px;border-radius:7px;font-size:.62rem;margin-bottom:5px;width:fit-content;font-weight:500}
 .product-info h3{font-size:.8rem;font-weight:500;margin-bottom:6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.1em}
 .product-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-.product-price{font-size:.98rem;font-weight:700;color:var(--primary)}
+.product-price{font-size:.98rem;font-weight:700;color:var(--primary-text)}
 .product-price .unit{display:none}
 .add-cart-btn{width:24px;height:24px;background:var(--primary);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;font-weight:500;transition:all .25s;font-family:inherit;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .add-cart-btn:hover{background:var(--primary-dark);transform:scale(1.1)}
@@ -148,7 +155,7 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .detail-info{padding:20px}
 .detail-info .tag{display:inline-block;background:var(--card-2);color:var(--accent);padding:3px 10px;border-radius:10px;font-size:.72rem;margin-bottom:10px;font-weight:500}
 .detail-info h2{font-size:1.3rem;margin-bottom:8px}
-.detail-info .detail-price{font-size:1.5rem;font-weight:700;color:var(--primary);margin-bottom:12px}
+.detail-info .detail-price{font-size:1.5rem;font-weight:700;color:var(--primary-text);margin-bottom:12px}
 .detail-info .detail-desc{color:var(--text-light);font-size:.9rem;line-height:1.8;margin-bottom:20px}
 .detail-actions{display:flex;gap:12px}
 .detail-actions .btn{flex:1;text-align:center}
@@ -163,7 +170,7 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .cart-item-img img{width:100%;height:100%;object-fit:cover}
 .cart-item-info{flex:1}
 .cart-item-info h4{font-size:.9rem;margin-bottom:3px;font-weight:600}
-.cart-item-info .price{color:var(--primary);font-weight:600;font-size:.9rem}
+.cart-item-info .price{color:var(--primary-text);font-weight:600;font-size:.9rem}
 .cart-item-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
 .qty-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
 .cart-empty{text-align:center;padding:40px;color:var(--text-light)}
@@ -205,7 +212,7 @@ footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82
     <p class="header-tagline" data-i18n="tagline">从中国精选节日好物，直送加拿大 · 质检·打包·发货，全程透明可追踪</p>
     <nav id="mainNav" aria-label="主导航">
     <div class="header-actions">
-      <div class="lang-switcher" id="langSwitcher"><button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button><button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button><button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button></div>
+      <div class="lang-switcher" id="langSwitcher"><button class="lang-btn" data-lang="zh" lang="zh-CN" aria-label="中文" onclick="setLang('zh')">中文</button><button class="lang-btn" data-lang="en" lang="en" aria-label="English" onclick="setLang('en')">EN</button><button class="lang-btn" data-lang="fr" lang="fr" aria-label="Français" onclick="setLang('fr')">FR</button></div>
       <button class="cart-btn" id="accountBtn" onclick="openAccount()">👤 <span id="accountBtnText">登录</span></button>
       <button class="cart-btn" onclick="toggleCart()">🛒 <span data-i18n="cart">购物袋</span><span class="cart-count" id="cartCount" style="display:none">0</span></button>
     </div>
@@ -370,7 +377,8 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 // ===================== 多语言 i18n (zh / en / fr) =====================
 // 注意：法语为人工翻译初稿，尚未经过 Antidote 校对；校对后以修正版为准。
 const LANGS=['zh','en','fr'];
-let currentLang=localStorage.getItem('tnf_lang')||'en';
+const _urlLang=new URLSearchParams(location.search).get('lang');
+let currentLang=LANGS.includes(_urlLang)?_urlLang:(localStorage.getItem('tnf_lang')||'en');
 if(!LANGS.includes(currentLang))currentLang='en';
 const I18N={
 zh:{
@@ -875,6 +883,7 @@ function setLang(lang){
   if(!LANGS.includes(lang))return;
   currentLang=lang;
   localStorage.setItem('tnf_lang',lang);
+  try{const _u=new URL(location.href);_u.searchParams.set('lang',lang);history.replaceState(null,'',_u.pathname+_u.search+_u.hash)}catch(e){}
   document.documentElement.lang=lang==='zh'?'zh-CN':lang;
   document.title=t('page_title');
   const _md=document.querySelector('meta[name="description"]');if(_md)_md.setAttribute('content',t('meta_description'));
@@ -1566,12 +1575,12 @@ function openDetail(id){
   const descHtml=(shownDesc&&shownDesc!==shownName)?`<p class="detail-desc">${escHtml(shownDesc)}</p>`:'';
   document.getElementById('detailBody').innerHTML=`<div class="detail-gallery"><img src="${resolveImg(images[0],700)}" id="detailMainImg" alt="${escHtml(getProductName(p))}" loading="eager" fetchpriority="high" decoding="async" onerror="${imgFallback}"></div>${thumbsHtml}<div class="detail-info"><span class="tag">${escHtml(catName)}</span><h2>${escHtml(shownName)}</h2><div class="detail-price">${fmtPrice(p.price)}</div>${descHtml}<div class="detail-qty"><span>${t('qty_label')}</span><button class="qty-btn" onclick="changeDetailQty(-1)" aria-label="${t('qty_dec')}">−</button><span id="detailQtyVal">1</span><button class="qty-btn" onclick="changeDetailQty(1)" aria-label="${t('qty_inc')}">+</button></div><div class="detail-actions"><button class="btn btn-primary" onclick="addToCart('${p.id}',null,detailQty);closeDetail()">${t('add_to_cart')}</button><button class="btn btn-outline" onclick="closeDetail()">${t('continue_browsing')}</button><button class="btn btn-outline" style="flex:0 0 auto" onclick="shareProductLink('${p.id}')">${t('copy_link')}</button></div></div>`;
   closeOtherModals('detailModal');document.getElementById('detailModal').classList.add('active');document.body.style.overflow='hidden';modalTakeFocus('detailModal');
-  try{history.replaceState(null,'',location.pathname+'?p='+encodeURIComponent(p.id))}catch(e){}
+  try{history.replaceState(null,'',location.pathname+'?p='+encodeURIComponent(p.id)+'&lang='+currentLang)}catch(e){}
   images.slice(1).forEach(function(u){if(u){var im=new Image();im.src=resolveImg(u,700)}});
 }
 // 2026-12-18: shareable product link (?p=<id>); Grok review found no per-product URL
 function shareProductLink(id){
-  const url=location.origin+location.pathname+'?p='+encodeURIComponent(id);
+  const url=location.origin+location.pathname+'?p='+encodeURIComponent(id)+'&lang='+currentLang;
   const p=getProducts().find(x=>x.id===id);
   if(navigator.share){navigator.share({title:p?getProductName(p):document.title,url:url}).catch(function(){});return}
   const done=function(){showToast(t('link_copied'))};
@@ -1583,7 +1592,7 @@ function openDetailFromUrl(){
   try{const id=new URLSearchParams(location.search).get('p');if(id&&getProducts().some(x=>x.id===id))openDetail(id)}catch(e){}
 }
 function setDetailImage(idx){if(!currentDetailProduct)return;detailImageIndex=idx;document.getElementById('detailMainImg').src=resolveImg(currentDetailProduct.images[idx],700);document.querySelectorAll('.detail-thumb').forEach((t,i)=>t.classList.toggle('active',i===idx));document.querySelectorAll('.detail-thumb-btn').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx?'true':'false'))}
-function closeDetail(){document.getElementById('detailModal').classList.remove('active');document.body.style.overflow='';currentDetailProduct=null;try{if(new URLSearchParams(location.search).has('p'))history.replaceState(null,'',location.pathname)}catch(e){}modalReturnFocus('detailModal')}
+function closeDetail(){document.getElementById('detailModal').classList.remove('active');document.body.style.overflow='';currentDetailProduct=null;try{if(new URLSearchParams(location.search).has('p'))history.replaceState(null,'',location.pathname+'?lang='+currentLang)}catch(e){}modalReturnFocus('detailModal')}
 function showToast(msg,duration){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),duration||2000)}
 
 // 访问次数统计（静默执行，失败不影响页面）
