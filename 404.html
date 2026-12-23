@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found · True North Finds</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+:root{--primary:#E2434A;--bg:#121014;--card:#1C191E;--text:#F4EFE8;--muted:#B8AFA6;--border:#322D33}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:40px 36px;max-width:440px;width:100%;text-align:center}
+.logo{font-size:2.6rem;line-height:1}
+.brand{font-weight:700;font-size:1.15rem;margin:10px 0 24px}
+.code{font-size:3.2rem;font-weight:800;color:var(--primary);line-height:1;margin:0}
+h1{font-size:1.3rem;margin:14px 0 8px}
+p{color:var(--muted);margin:0 0 26px;line-height:1.55}
+a.home{display:inline-block;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;padding:12px 26px;border-radius:10px}
+a.home:hover{filter:brightness(1.08)}
+a.home:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="logo" aria-hidden="true">🍁</div>
+<div class="brand">True North Finds</div>
+<p class="code" aria-hidden="true">404</p>
+<h1 id="title">Page not found</h1>
+<p id="desc">The page you are looking for does not exist or may have moved.</p>
+<a class="home" id="home" href="/">← Back to home</a>
+</main>
+<script>
+(function(){
+  var T={
+    en:{lang:'en',title:'Page not found · True North Finds',h:'Page not found',d:'The page you are looking for does not exist or may have moved.',b:'← Back to home'},
+    zh:{lang:'zh-CN',title:'页面未找到 · True North Finds',h:'页面未找到',d:'您要找的页面不存在，或已被移动。',b:'← 返回首页'},
+    fr:{lang:'fr',title:'Page introuvable · True North Finds',h:'Page introuvable',d:'La page que vous cherchez n’existe pas ou a peut-être été déplacée.',b:'← Retour à l’accueil'}
+  };
+  var lang=null;
+  try{lang=localStorage.getItem('tnf_lang')}catch(e){}
+  if(!T[lang]){
+    var nav=(navigator.language||'en').toLowerCase();
+    lang=nav.indexOf('zh')===0?'zh':(nav.indexOf('fr')===0?'fr':'en');
+  }
+  var t=T[lang];
+  document.documentElement.lang=t.lang;
+  document.title=t.title;
+  document.getElementById('title').textContent=t.h;
+  document.getElementById('desc').textContent=t.d;
+  document.getElementById('home').textContent=t.b;
+})();
+</script>
+</body>
+</html>
