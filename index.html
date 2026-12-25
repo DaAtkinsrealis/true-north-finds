@@ -118,7 +118,7 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .img-nav.next{right:6px}
 .product-info{padding:8px 9px 9px;flex:1;display:flex;flex-direction:column}
 .product-tag{display:inline-block;background:var(--card-2);color:var(--accent);padding:2px 7px;border-radius:7px;font-size:.62rem;margin-bottom:5px;width:fit-content;font-weight:500}
-.product-info h3{font-size:.8rem;font-weight:500;margin-bottom:6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.1em}
+.product-info h3{font-size:.8rem;font-weight:500;margin-bottom:6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
 .product-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
 .product-price{font-size:.98rem;font-weight:700;color:var(--primary-text)}
 .product-price .unit{display:none}
@@ -133,7 +133,7 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .section.payment-section{background:var(--bg);padding:8px 24px 10px}
 .payment-section .section-title{margin-bottom:6px}
 .payment-section .section-title h2{font-size:.85rem;margin-bottom:0}
-.payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:420px;margin:0 auto}
+.payment-grid{display:grid;grid-template-columns:1fr;gap:8px;max-width:420px;margin:0 auto}
 .payment-card{background:var(--card);padding:6px 10px;border-radius:10px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);transition:all .3s}
 .payment-card:hover{border-color:var(--accent)}
 .payment-icon{font-size:1rem;margin:0;line-height:1;grid-row:1/3}
@@ -186,12 +186,12 @@ header{background:var(--card);border-bottom:1px solid var(--border);color:var(--
 .contact-link{background:rgba(255,255,255,.12);color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;transition:all .3s;border:1px solid rgba(255,255,255,.2);font-size:.9rem}
 .contact-link:hover{background:rgba(255,255,255,.22)}
 footer{text-align:center;padding:30px 24px;color:var(--text-light);font-size:.82rem;border-top:1px solid var(--border);background:var(--card)}
-.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card-2);color:var(--text);border:1px solid var(--border);padding:14px 28px;border-radius:30px;font-size:.88rem;z-index:3000;opacity:0;transition:all .4s;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card-2);color:var(--text);border:1px solid var(--border);padding:14px 28px;border-radius:30px;font-size:.88rem;z-index:3000;opacity:0;transition:all .4s;pointer-events:none;max-width:calc(100vw - 32px);white-space:normal;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .empty-products{text-align:center;padding:60px 20px;color:var(--text-light)}
 .empty-products-icon{font-size:3rem;margin-bottom:12px}
 @media(max-width:900px){.products-grid{grid-template-columns:repeat(3,1fr)}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent 100%);mask-image:linear-gradient(to right,#000 85%,transparent 100%)}.product-filters::-webkit-scrollbar{display:none}.product-filters.at-end{-webkit-mask-image:none;mask-image:none}.filter-btn{flex-shrink:0}}
-@media(max-width:600px){.process-grid{grid-template-columns:repeat(2,1fr);gap:12px 10px}#process{padding:10px 16px 2px}.section.payment-section{padding:8px 16px 10px}.hero{padding:55px 20px 45px}.section{padding:32px 16px}.products-grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-info{padding:8px 9px 9px}.product-info h3{font-size:.78rem}.product-price{font-size:.95rem}.browse-bar{flex-direction:column;align-items:stretch;padding:8px}.search-wrap{flex:none}.sort-wrap{flex:none}.sort-select{width:100%}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent 100%);mask-image:linear-gradient(to right,#000 85%,transparent 100%)}.filter-btn{flex-shrink:0}.detail-gallery{height:260px}.header-inner{padding:12px 12px;gap:6px}.logo{font-size:.9rem}.cart-btn span:not(.cart-count){display:none}.cart-btn{padding:8px 10px}.header-actions{gap:6px;flex-shrink:0}.cloud-status{top:60px;right:10px;font-size:.7rem}}
+@media(max-width:600px){.process-grid{grid-template-columns:repeat(2,1fr);gap:12px 10px}#process{padding:10px 16px 2px}.section.payment-section{padding:8px 16px 10px}.hero{padding:55px 20px 45px}.section{padding:32px 16px}.products-grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-info{padding:8px 9px 9px}.product-info h3{font-size:.78rem}.product-price{font-size:.95rem}.browse-bar{flex-direction:column;align-items:stretch;padding:8px}.search-wrap{flex:none}.sort-wrap{flex:none}.sort-select{width:100%}.product-filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent 100%);mask-image:linear-gradient(to right,#000 85%,transparent 100%)}.filter-btn{flex-shrink:0}.detail-gallery{height:260px}.header-inner{padding:12px 12px;gap:6px}.logo{font-size:.9rem}.cart-btn span:not(.cart-count){display:none}.cart-btn{padding:8px 10px}.header-actions{gap:6px;flex-shrink:0}.cloud-status{top:60px;right:10px;font-size:.7rem}#products{padding-left:16px;padding-right:16px}.detail-actions{flex-wrap:wrap}.detail-actions .btn{padding:12px 16px}}
 .lang-switcher{display:flex;gap:2px;background:var(--card-2);border:1px solid var(--border);border-radius:20px;padding:3px;flex-shrink:0}
 .lang-btn{border:none;background:transparent;color:var(--text-light);padding:4px 10px;border-radius:14px;cursor:pointer;font-size:.78rem;font-family:inherit;transition:all .2s}
 .lang-btn:hover{color:var(--text)}
@@ -405,7 +405,7 @@ detail_title:"商品详情",cart_title:"🛒 购物袋",cart_empty:"购物袋是
 total:"合计",checkout_btn:"去结算 →",
 my_account:"我的账户",address_title:"收货地址",save_address:"保存地址",
 auth_email_tab:"邮箱",auth_phone_tab:"手机验证码",
-auth_lastname_ph:"姓",auth_firstname_ph:"名",auth_phone_ph:"手机号",
+auth_lastname_ph:"姓",auth_firstname_ph:"名",auth_phone_ph:"手机号（如 416-555-1234；中国号码加 +86）",
 auth_email_ph:"邮箱",auth_pw_ph:"密码（至少6位）",
 auth_forgot:"忘记密码？",auth_otp_ph:"6位验证码",
 addr_name_ph:"收件人姓名",addr_phone_ph:"联系电话",addr_address_ph:"详细收货地址",
@@ -490,7 +490,7 @@ detail_title:"Product Details",cart_title:"🛒 Shopping Bag",cart_empty:"Your b
 total:"Total",checkout_btn:"Checkout →",
 my_account:"My Account",address_title:"Shipping Address",save_address:"Save Address",
 auth_email_tab:"Email",auth_phone_tab:"SMS Code",
-auth_lastname_ph:"Last name",auth_firstname_ph:"First name",auth_phone_ph:"Phone number",
+auth_lastname_ph:"Last name",auth_firstname_ph:"First name",auth_phone_ph:"Phone (e.g. 416-555-1234; China: +86…)",
 auth_email_ph:"Email",auth_pw_ph:"Password (min. 6 characters)",
 auth_forgot:"Forgot password?",auth_otp_ph:"6-digit code",
 addr_name_ph:"Recipient name",addr_phone_ph:"Contact phone",addr_address_ph:"Detailed address",
@@ -575,7 +575,7 @@ detail_title:"Détails du produit",cart_title:"🛒 Panier",cart_empty:"Votre pa
 total:"Total",checkout_btn:"Passer à la caisse →",
 my_account:"Mon compte",address_title:"Adresse de livraison",save_address:"Enregistrer l'adresse",
 auth_email_tab:"Courriel",auth_phone_tab:"Code SMS",
-auth_lastname_ph:"Nom de famille",auth_firstname_ph:"Prénom",auth_phone_ph:"Numéro de téléphone",
+auth_lastname_ph:"Nom de famille",auth_firstname_ph:"Prénom",auth_phone_ph:"Téléphone (ex. 416-555-1234 ; Chine : +86…)",
 auth_email_ph:"Courriel",auth_pw_ph:"Mot de passe (min. 6 caractères)",
 auth_forgot:"Mot de passe oublié ?",auth_otp_ph:"Code à 6 chiffres",
 addr_name_ph:"Nom du destinataire",addr_phone_ph:"Téléphone",addr_address_ph:"Adresse complète",
@@ -1000,6 +1000,7 @@ function changeDetailQty(d){detailQty=Math.max(1,Math.min(MAX_QTY,detailQty+d));
 function removeFromCart(id){delete cart[id];saveCart();updateCartUI()}
 function changeQty(id,delta){cart[id]=Math.min((cart[id]||0)+delta,MAX_QTY);if(cart[id]<=0)delete cart[id];saveCart();updateCartUI()}
 function updateCartUI(){
+  if(dataLoaded&&isCloudMode){let _changed=false;const _ids=new Set(getProducts().map(p=>p.id));for(const _id of Object.keys(cart)){const _q=cart[_id];if(!_ids.has(_id)||!Number.isInteger(_q)||_q<1){delete cart[_id];_changed=true}else if(_q>MAX_QTY){cart[_id]=MAX_QTY;_changed=true}}if(_changed)saveCart()}
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
   const badge=document.getElementById('cartCount');
   badge.textContent=count;badge.style.display=count>0?'flex':'none';
@@ -1124,8 +1125,9 @@ function resetOtpState(){
 function normalizePhone(raw){
   const digits=raw.replace(/\D/g,'');
   if(raw.trim().startsWith('+'))return'+'+digits;
-  if(digits.length===11)return'+86'+digits; // 默认按中国大陆手机号处理
-  return'+'+digits;
+  if(digits.length===10)return'+1'+digits; // 加拿大/美国 10 位号码
+  if(digits.length===11&&digits.startsWith('1'))return'+'+digits; // 1-416-555-1234 形式
+  return'+'+digits; // 其他国家请带 +国家码 输入（如中国 +86…），占位提示已说明
 }
 async function sendPhoneOtp(){
   const errEl=document.getElementById('phoneAuthError');errEl.style.display='none';
@@ -1191,14 +1193,18 @@ async function submitAuth(){
   const errEl=document.getElementById('authError');errEl.style.display='none';
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){errEl.textContent=t('err_bad_email');errEl.style.display='block';return}
   if(password.length<6){errEl.textContent=t('err_short_pw');errEl.style.display='block';return}
+  let regLastName='',regFirstName='',regPhone='';
+  if(authMode==='register'){
+    regLastName=document.getElementById('authLastName').value.trim();
+    regFirstName=document.getElementById('authFirstName').value.trim();
+    regPhone=document.getElementById('authPhone').value.trim();
+    if(!regLastName||!regFirstName){errEl.textContent=t('err_enter_name');errEl.style.display='block';return}
+    if(!regPhone){errEl.textContent=t('err_enter_phone');errEl.style.display='block';return}
+  }
   const btn=document.getElementById('authSubmitBtn');const originalBtnText=btn.textContent;btn.disabled=true;btn.textContent=t('processing');
   try{
     if(authMode==='register'){
-      const lastName=document.getElementById('authLastName').value.trim();
-      const firstName=document.getElementById('authFirstName').value.trim();
-      const phone=document.getElementById('authPhone').value.trim();
-      if(!lastName||!firstName){errEl.textContent=t('err_enter_name');errEl.style.display='block';return}
-      if(!phone){errEl.textContent=t('err_enter_phone');errEl.style.display='block';return}
+      const lastName=regLastName,firstName=regFirstName,phone=regPhone;
       // 姓名/手机号先存进账号的 metadata，等真正登录（session建立）后再落到 customers 表，避免邮箱未验证时因权限问题静默失败
       const{data,error}=await sb.auth.signUp({email,password,options:{data:{first_name:firstName,last_name:lastName,phone}}});
       if(error)throw error;
@@ -1480,7 +1486,7 @@ async function submitOrder(){
     const{data:orderId,error}=await sb.rpc('create_order',{p_items:items,p_address_id:checkoutSelectedAddr,p_use_points:checkoutUsePoints});
     if(error)throw error;
     const{data:order}=await sb.from('orders').select('*').eq('id',orderId).single();
-    cart={};updateCartUI();
+    cart={};saveCart();updateCartUI();
     await initAuthState();
     drawPaymentStep(orderId,order?order.final_amount:null);
   }catch(e){

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found · True North Finds</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#121014">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <style>
@@ -40,7 +41,8 @@ a.home:focus-visible{outline:2px solid var(--text);outline-offset:3px}
     fr:{lang:'fr',title:'Page introuvable · True North Finds',h:'Page introuvable',d:'La page que vous cherchez n’existe pas ou a peut-être été déplacée.',b:'← Retour à l’accueil'}
   };
   var lang=null;
-  try{lang=localStorage.getItem('tnf_lang')}catch(e){}
+  try{lang=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(!T[lang]){try{lang=localStorage.getItem('tnf_lang')}catch(e){}}
   if(!T[lang]){
     var nav=(navigator.language||'en').toLowerCase();
     lang=nav.indexOf('zh')===0?'zh':(nav.indexOf('fr')===0?'fr':'en');
@@ -50,7 +52,9 @@ a.home:focus-visible{outline:2px solid var(--text);outline-offset:3px}
   document.title=t.title;
   document.getElementById('title').textContent=t.h;
   document.getElementById('desc').textContent=t.d;
-  document.getElementById('home').textContent=t.b;
+  var home=document.getElementById('home');
+  home.textContent=t.b;
+  home.href='/?lang='+lang;
 })();
 </script>
 </body>
