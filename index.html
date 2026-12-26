@@ -898,7 +898,7 @@ function setLang(lang){
   renderFilters();renderProducts();updateCartUI();
   if(currentDetailProduct&&document.getElementById('detailModal').classList.contains('active'))openDetail(currentDetailProduct.id);
   const co=document.getElementById('checkoutModal');
-  if(co&&co.classList.contains('active')&&checkoutAddresses.length)drawCheckout();
+  if(co&&co.classList.contains('active')){if(checkoutPaymentStep)drawPaymentStep(checkoutPaymentStep.orderId,checkoutPaymentStep.amount);else if(checkoutAddresses.length)drawCheckout()}
   const am=document.getElementById('accountModal');
   if(am&&am.classList.contains('active')&&currentCustomer)renderAccountBody();
 }
@@ -1427,7 +1427,7 @@ async function checkout(){
   await renderCheckout(addresses);
   openModal('checkoutModal');
 }
-let checkoutAddresses=[],checkoutSelectedAddr=null,checkoutUsePoints=0;
+let checkoutAddresses=[],checkoutSelectedAddr=null,checkoutUsePoints=0,checkoutPaymentStep=null;
 async function renderCheckout(addresses){
   checkoutAddresses=addresses;
   checkoutSelectedAddr=addresses[0].id;
@@ -1435,6 +1435,7 @@ async function renderCheckout(addresses){
   drawCheckout();
 }
 function drawCheckout(){
+  checkoutPaymentStep=null;
   const products=getProducts();
   let goodsAmount=0;
   const itemsHtml=Object.entries(cart).map(([id,qty])=>{
@@ -1495,6 +1496,7 @@ async function submitOrder(){
   }
 }
 function drawPaymentStep(orderId,amount){
+  checkoutPaymentStep={orderId:orderId,amount:amount};
   document.getElementById('checkoutBody').innerHTML=`
     <div style="text-align:center;padding:10px 0 16px">
       <div style="font-size:2.4rem">✅</div>
