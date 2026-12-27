@@ -1427,7 +1427,7 @@ async function checkout(){
   await renderCheckout(addresses);
   openModal('checkoutModal');
 }
-let checkoutAddresses=[],checkoutSelectedAddr=null,checkoutUsePoints=0,checkoutPaymentStep=null;
+let checkoutAddresses=[],checkoutSelectedAddr=null,checkoutUsePoints=0,checkoutPaymentStep=null,checkoutSubmitting=false;
 async function renderCheckout(addresses){
   checkoutAddresses=addresses;
   checkoutSelectedAddr=addresses[0].id;
@@ -1461,11 +1461,11 @@ function drawCheckout(){
     <div style="margin-bottom:14px">${itemsHtml}</div>
     <div style="margin-bottom:12px">
       <label for="checkoutAddrSelect" style="font-size:.85rem;color:var(--text-light);display:block;margin-bottom:6px">${t('address_title')}</label>
-      <select id="checkoutAddrSelect" onchange="checkoutSelectedAddr=this.value" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-family:inherit">${addrOptions}</select>
+      <select id="checkoutAddrSelect" ${checkoutSubmitting?'disabled':''} onchange="checkoutSelectedAddr=this.value" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-family:inherit">${addrOptions}</select>
     </div>
     ${canRedeem?`
     <label style="display:flex;align-items:center;gap:10px;background:#2e2410;border:1px solid #473518;border-radius:10px;padding:12px;margin-bottom:12px;cursor:pointer">
-      <input type="checkbox" ${checkoutUsePoints>=10000?'checked':''} onchange="checkoutUsePoints=this.checked?10000:0;drawCheckout()" style="width:18px;height:18px">
+      <input type="checkbox" ${checkoutUsePoints>=10000?'checked':''} ${checkoutSubmitting?'disabled':''} onchange="checkoutUsePoints=this.checked?10000:0;drawCheckout()" style="width:18px;height:18px">
       <span style="font-size:.85rem">${t('points_redeem',{pts:currentCustomer.points})}</span>
     </label>`:''}
     <div style="border-top:1px solid var(--border);padding-top:12px;font-size:.88rem">
@@ -1476,12 +1476,14 @@ function drawCheckout(){
       <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding-top:8px;border-top:1px solid var(--border);margin-top:6px"><span>${t('total')}</span><span style="color:var(--primary)">${fmtPrice(final)}</span></div>
     </div>
     <div id="checkoutError" style="color:var(--primary);font-size:.85rem;display:none;margin-top:8px"></div>
-    <button class="checkout-btn" style="margin-top:14px" id="checkoutSubmitBtn" onclick="submitOrder()">${t('submit_order')}</button>
+    <button class="checkout-btn" style="margin-top:14px" id="checkoutSubmitBtn" ${checkoutSubmitting?'disabled':''} onclick="submitOrder()">${t(checkoutSubmitting?'submitting':'submit_order')}</button>
   `;
 }
 async function submitOrder(){
-  const btn=document.getElementById('checkoutSubmitBtn');btn.disabled=true;btn.textContent=t('submitting');
-  const errEl=document.getElementById('checkoutError');errEl.style.display='none';
+  if(checkoutSubmitting)return;
+  checkoutSubmitting=true;
+  const btn=document.getElementById('checkoutSubmitBtn');if(btn){btn.disabled=true;btn.textContent=t('submitting')}
+  const errEl=document.getElementById('checkoutError');if(errEl)errEl.style.display='none';
   try{
     const items=Object.entries(cart).map(([id,qty])=>({product_id:id,qty}));
     const{data:orderId,error}=await sb.rpc('create_order',{p_items:items,p_address_id:checkoutSelectedAddr,p_use_points:checkoutUsePoints});
@@ -1489,10 +1491,22 @@ async function submitOrder(){
     const{data:order}=await sb.from('orders').select('*').eq('id',orderId).single();
     cart={};saveCart();updateCartUI();
     await initAuthState();
+    checkoutSubmitting=false;
     drawPaymentStep(orderId,order?order.final_amount:null);
   }catch(e){
-    errEl.textContent=translateError(e);errEl.style.display='block';
-    btn.disabled=false;btn.textContent=t('submit_order');
+    checkoutSubmitting=false;
+    if(checkoutPaymentStep){
+      // User moved on to an earlier order's payment step while this request
+      // was in flight; do not overwrite it with the checkout form.
+      showToast(translateError(e));
+    }else{
+      // Redraw first: a language switch during the request replaces the
+      // checkout DOM (with controls disabled), so the nodes captured above
+      // may be detached and the live controls would stay disabled.
+      drawCheckout();
+      const liveErr=document.getElementById('checkoutError');
+      if(liveErr){liveErr.textContent=translateError(e);liveErr.style.display='block'}
+    }
   }
 }
 function drawPaymentStep(orderId,amount){
